@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="light" class=""><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>用户端小程序V2.0-原型注解</title>
+    <title>商城小程序V1.0-原型注解</title>
     <style>
 /*!
  *  Font Awesome 4.7.0 by @davegandy - http://fontawesome.io - @fontawesome
@@ -310,18 +310,6 @@
             border-color: #A78BFA;
             color: #6D28D9;
         }
-        /* 状态控制器：子级 tag（回馈金余额）—— 绝对定位，不撑开父容器宽度 */
-        .state-sub-tabs {
-            position: absolute;
-            left: 20px;
-            right: 20px;
-            bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .state-sub-tabs[hidden] { display: none; }
         /* ── iPhone 真实手机壳 ── */
         .mobile-frame {
             width: 375px;
@@ -1155,7 +1143,6 @@
         /* ====== 购物车页专用样式 ====== */
         .cart-page { background: #F9F9F9; width: 100%; height: 100%; display: flex; flex-direction: column; position: relative; }
         .cart-nav { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 12px; background: #FFFFFF; border-bottom: 1px solid #F0F0F0; flex-shrink: 0; }
-        .cart-nav-back { font-size: 24px; color: #333; width: 32px; text-align: center; cursor: pointer; }
         .cart-nav-title { font-size: 16px; font-weight: 600; color: #1A1A1A; }
         .cart-nav-manage { font-size: 13px; color: #666; cursor: pointer; padding: 0 4px; }
         .cart-scroll { flex: 1; overflow-y: auto; padding: 12px 16px 16px; }
@@ -2898,211 +2885,6 @@
         /* 面板切换 */
         .ph-state-panel { display: none; }
         .ph-state-panel.active { display: block; }
-        /* ====== 物业缴费页 ====== */
-        .pm-page { background: #F9F9F9; width: 100%; flex: 1; display: flex; flex-direction: column; position: relative; min-height: 0; }
-        .pm-scroll-area { flex: 1; overflow-y: auto; min-height: 0; -webkit-overflow-scrolling: touch; }
-        .pm-scroll-area::-webkit-scrollbar { display: none; }
-        .pm-bill-card { background: #FFFFFF; padding: 24px 16px 8px; display: flex; flex-direction: column; gap: 12px; }
-        .pm-amount-row { display: flex; flex-direction: column; align-items: stretch; }
-        .pm-amount-label { font-size: 14px; color: #333333; font-weight: 400; line-height: 24px; text-align: center; letter-spacing: 0.0143em; }
-        .pm-amount-value { font-size: 24px; color: #333333; font-weight: 500; line-height: 36px; text-align: center; }
-        .pm-list { display: flex; flex-direction: column; }
-        .pm-list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px; }
-        .pm-list-item + .pm-list-item { border-top: none; }
-        .pm-list-label { font-size: 14px; color: #333333; line-height: 24px; font-weight: 400; display: flex; align-items: center; gap: 2px; letter-spacing: 0.0143em; }
-        .pm-list-value { font-size: 14px; color: #333333; line-height: 24px; font-weight: 400; text-align: right; letter-spacing: 0.0143em; }
-        .pm-list-value.is-gray { color: #828282; }
-        .pm-rebate-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; }
-        .pm-rebate-left { display: flex; align-items: center; gap: 2px; }
-        .pm-rebate-left img { width: 16px; height: 16px; }
-        .pm-rebate-name { font-size: 14px; color: #333333; line-height: 24px; letter-spacing: 0.0143em; }
-        .pm-rebate-help { width: 16px; height: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .pm-rebate-right { display: flex; align-items: center; gap: 8px; }
-        .pm-rebate-status { font-size: 14px; line-height: 24px; text-align: right; letter-spacing: 0.0143em; }
-        .pm-rebate-status.on { color: #F24333; }
-        .pm-rebate-status.off { color: #828282; }
-        .pm-rebate-empty { font-size: 14px; line-height: 24px; color: #828282; text-align: right; letter-spacing: 0.0143em; display: none; }
-        .pm-rebate-row.is-zero .pm-rebate-empty { display: block; }
-        .pm-rebate-row.is-zero .pm-rebate-status,
-        .pm-rebate-row.is-zero .pm-toggle { display: none; }
-        .pm-rebate-row.is-unsupported .pm-rebate-empty { display: block; }
-        .pm-rebate-row.is-unsupported .pm-rebate-status,
-        .pm-rebate-row.is-unsupported .pm-toggle { display: none; }
-        /* Toggle Switch */
-        .pm-toggle { width: 40px; height: 23px; border-radius: 16px; position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
-        .pm-toggle.on { background: #353B3C; }
-        .pm-toggle.off { background: #E0E0E0; }
-        .pm-toggle-knob { width: 17px; height: 17px; background: #FFFFFF; border-radius: 50%; position: absolute; top: 3px; transition: left 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
-        .pm-toggle.on .pm-toggle-knob { left: 20px; }
-        .pm-toggle.off .pm-toggle-knob { left: 3px; }
-        /* Payment Method */
-        .pm-pay-method { background: #FFFFFF; padding: 12px 24px; display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
-        .pm-pay-method-title { font-size: 14px; color: #333333; font-weight: 500; line-height: 24px; text-align: left; }
-        .pm-pay-option { display: flex; align-items: center; gap: 8px; padding: 12px 4px; }
-        .pm-pay-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #07C160; flex-shrink: 0; }
-        .pm-pay-name { flex: 1; font-size: 14px; color: #333333; line-height: 24px; letter-spacing: 0.0143em; }
-        .pm-radio { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #353B3C; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box; }
-        .pm-radio.selected::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #353B3C; }
-        .pm-radio:not(.selected) { border-color: #E0E0E0; }
-        /* Bottom Pay Bar */
-        .pm-pay-bar { background: #FFFFFF; border-top: 1px solid #E5E7EB; padding: 16px; padding-bottom: 50px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; }
-        .pm-pay-bar-amount { display: flex; flex-direction: column; flex-shrink: 0; justify-content: center; }
-        .pm-pay-bar-label { font-size: 12px; color: #828282; font-weight: 500; line-height: 20px; }
-        .pm-pay-bar-value { font-size: 20px; color: #333333; font-weight: 500; line-height: 32px; }
-        .pm-pay-btn { background: #353B3C; color: #FFFFFF; font-size: 14px; font-weight: 500; line-height: 24px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; text-align: center; width: 112px; box-sizing: border-box; min-width: 0; white-space: nowrap; box-shadow: 0px 1px 2px rgba(0,0,0,0.05); }
-        /* Popup */
-        .pm-popup-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; display: none; }
-        .pm-popup-overlay.show { display: block; }
-        .pm-popup { position: absolute; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-radius: 12px 12px 0 0; z-index: 101; transform: translateY(100%); transition: transform 0.3s ease; padding-bottom: 34px; }
-        .pm-popup.show { transform: translateY(0); }
-        .pm-popup-header { display: flex; justify-content: center; align-items: center; padding: 15px 20px; border-bottom: 0.5px solid #F5F5F5; position: relative; }
-        .pm-popup-title { font-size: 16px; color: #333333; font-weight: 500; line-height: 28px; }
-        .pm-popup-close { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #828282; }
-        .pm-popup-close:hover { color: #333; }
-        .pm-popup-close img { width: 24px; height: 24px; }
-        .pm-popup-body { padding: 12px 16px; overflow-y: auto; max-height: 200px; }
-        .pm-popup-body p { font-size: 14px; color: #333333; line-height: 24px; padding: 8px 4px; }
-        /* ====== 物业缴费列表页 ====== */
-        .pml-page { background: #F9F9F9; width: 100%; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-        .pml-page::-webkit-scrollbar { display: none; }
-        .pml-sub-nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 23px; background: #F9F9F9; }
-        .pml-community-picker { display: flex; align-items: center; gap: 0; cursor: pointer; }
-        .pml-community-name { font-size: 20px; color: #333333; font-weight: 500; line-height: 32px; }
-        .pml-community-picker .pml-dropdown-icon { width: 24px; height: 24px; }
-        .pml-records-btn { font-size: 14px; color: #4F4F4F; font-weight: 500; line-height: 24px; text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0; }
-        .pml-card { background: #FFFFFF; margin: 0 16px 12px; border-radius: 8px; box-shadow: 1px 1px 4px rgba(0,0,0,0.05); border: 0.5px solid #E0E0E0; padding: 20px; position: relative; height: 172px; box-sizing: border-box; }
-        .pml-card-title { font-size: 16px; color: #333333; font-weight: 500; line-height: 28px; }
-        .pml-card-subtitle { font-size: 12px; color: #828282; font-weight: 400; line-height: 20px; margin-top: 4px; }
-        .pml-card-subtitle.no-bill { font-size: 11px; line-height: 16px; }
-        .pml-card-amount-block { position: absolute; left: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 0; }
-        .pml-card-amount { font-size: 20px; color: #1D1D1D; font-weight: 500; line-height: 32px; }
-        .pml-card-amount-label { font-size: 12px; color: #828282; font-weight: 400; line-height: 20px; }
-        .pml-card-detail-link { position: absolute; top: 24px; right: 20px; display: flex; align-items: center; gap: 2px; cursor: pointer; }
-        .pml-card-detail-text { font-size: 14px; color: #828282; font-weight: 500; line-height: 24px; }
-        .pml-card-detail-link img { width: 16px; height: 16px; }
-        .pml-card-pay-btn { position: absolute; bottom: 20px; right: 20px; background: #353B3C; color: #F9F9F9; font-size: 14px; font-weight: 500; line-height: 24px; padding: 4px 20px; border: none; border-radius: 4px; cursor: pointer; }
-        .pml-card-pay-btn:disabled { background: #BDBDBD; cursor: not-allowed; }
-        /* 房屋切换弹窗 */
-        .pml-house-mask { position: absolute; inset: 0; background: rgba(0,0,0,0.5); display: none; flex-direction: column; justify-content: flex-end; z-index: 100; }
-        .pml-house-mask.show { display: flex; }
-        .pml-house-sheet { background: #FFFFFF; border-radius: 12px 12px 0 0; display: flex; flex-direction: column; align-items: center; }
-        .pml-house-header { display: flex; justify-content: center; align-items: center; width: 100%; height: 54px; padding: 15px 20px; box-sizing: border-box; border-bottom: 0.5px solid #EDEDED; position: relative; }
-        .pml-house-title { font-size: 16px; color: #333333; font-weight: 500; line-height: 24px; }
-        .pml-house-close { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; cursor: pointer; }
-        .pml-house-list { width: 100%; padding: 12px 24px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; }
-        .pml-house-item { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-        .pml-house-name { font-size: 16px; color: #333333; font-weight: 500; line-height: 28px; flex: 1; min-width: 0; }
-        .pml-house-check { width: 24px; height: 24px; flex-shrink: 0; }
-        .pml-house-item:not(.selected) .pml-house-check { visibility: hidden; }
-        .pml-house-divider { height: 1px; background: #F5F5F5; }
-        /* ====== 房屋账单页（详细账单）====== */
-        .pb-page { background: #FFFFFF; width: 100%; flex: 1; display: flex; flex-direction: column; position: relative; min-height: 0; }
-        .pb-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
-        .pb-scroll::-webkit-scrollbar { display: none; }
-        .pb-title { display: flex; flex-direction: column; gap: 12px; padding: 12px 24px 16px; }
-        .pb-title-name { font-size: 20px; color: #333333; font-weight: 500; line-height: 32px; }
-        .pb-list { padding: 12px 24px; display: flex; flex-direction: column; gap: 4px; }
-        .pb-item { display: flex; align-items: center; padding: 12px 0; gap: 12px; }
-        .pb-item-selectable { cursor: pointer; }
-        .pb-checkbox { width: 20px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-        .pb-checkbox img { width: 20px; height: 24px; }
-        .pb-item-name { font-size: 16px; color: #333333; font-weight: 400; line-height: 28px; flex: 1; }
-        .pb-item-right { display: flex; align-items: center; gap: 2px; }
-        .pb-item-amount { font-size: 16px; color: #333333; font-weight: 400; line-height: 28px; }
-        .pb-item-arrow { width: 20px; height: 20px; cursor: pointer; }
-        .pb-bottom { background: #FFFFFF; border-top: 1px solid #E5E7EB; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; padding-bottom: 40px; }
-        .pb-bottom-left { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-        .pb-bottom-left .pb-checkbox img { width: 20px; height: 24px; }
-        .pb-bottom-left-label { font-size: 14px; color: #4F4F4F; font-weight: 400; line-height: 24px; }
-        .pb-bottom-right { display: flex; align-items: center; gap: 12px; }
-        .pb-bottom-total { display: flex; align-items: center; gap: 4px; }
-        .pb-bottom-total-label { font-size: 12px; color: #333333; font-weight: 400; line-height: 20px; }
-        .pb-bottom-total-value { font-size: 20px; color: #333333; font-weight: 500; line-height: 32px; }
-        .pb-btn { background: #353B3C; color: #FFFFFF; font-size: 14px; font-weight: 500; line-height: 24px; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.05); width: 112px; box-sizing: border-box; text-align: center; white-space: nowrap; }
-        /* ====== 单月账单详情页 ====== */
-        .bmd-page { background: #FFFFFF; width: 100%; flex: 1; display: flex; flex-direction: column; position: relative; min-height: 0; }
-        .bmd-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
-        .bmd-scroll::-webkit-scrollbar { display: none; }
-        .bmd-title { display: flex; flex-direction: column; gap: 8px; padding: 24px 24px 8px; }
-        .bmd-title-month { font-size: 24px; color: #333333; font-weight: 500; line-height: 36px; }
-        .bmd-title-date { font-size: 14px; color: #333333; font-weight: 400; line-height: 24px; letter-spacing: 0.2px; }
-        .bmd-list { padding: 12px 24px; display: flex; flex-direction: column; gap: 8px; }
-        .bmd-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px; gap: 12px; cursor: pointer; }
-        .bmd-item-name { font-size: 16px; color: #333333; font-weight: 400; line-height: 28px; letter-spacing: 0.2px; display: flex; align-items: center; gap: 0; }
-        .bmd-item-name img { width: 24px; height: 24px; flex-shrink: 0; }
-        .bmd-item-amount { font-size: 16px; color: #333333; font-weight: 400; line-height: 28px; letter-spacing: 0.2px; text-align: right; }
-        .pb-bottom-text { display: flex; flex-direction: column; }
-        .pb-bottom-label { font-size: 12px; color: #828282; font-weight: 500; line-height: 20px; }
-        .pb-bottom-value { font-size: 20px; color: #333333; font-weight: 500; line-height: 32px; }
-        .bmd-page .pb-bottom { align-items: flex-start; padding-bottom: 16px; margin-bottom: 30px; }
-        /* ====== 费用单项详情弹窗 ====== */
-        .fid-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 100; display: none; }
-        .fid-overlay.show { display: block; }
-        .fid-sheet { position: absolute; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-radius: 12px 12px 0 0; z-index: 101; transform: translateY(100%); transition: transform 0.3s ease; padding-bottom: 34px; }
-        .fid-sheet.show { transform: translateY(0); }
-        .fid-header { display: flex; justify-content: center; align-items: center; padding: 15px 20px; border-bottom: 0.5px solid #EDEDED; position: relative; }
-        .fid-title { font-size: 16px; color: #333333; font-weight: 500; line-height: 28px; }
-        .fid-close { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .fid-close img { width: 24px; height: 24px; }
-        .fid-list { padding: 12px 24px; display: flex; flex-direction: column; }
-        .fid-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px; gap: 12px; }
-        .fid-row-label { font-size: 14px; color: #333333; font-weight: 400; line-height: 24px; }
-        .fid-row-value { font-size: 14px; color: #333333; font-weight: 400; line-height: 24px; text-align: right; }
-        .fid-formula { margin: 0 24px 16px; background: #F9F9F9; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 0; }
-        .fid-formula-title { font-size: 12px; color: #828282; font-weight: 400; line-height: 20px; padding: 4px; }
-        .fid-formula-text { font-size: 12px; color: #333333; font-weight: 400; line-height: 20px; padding: 4px; }
-        /* ====== 缴费记录页 ====== */
-        .prec-page { background: #F9F9F9; width: 100%; flex: 1; min-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; position: relative; }
-        .prec-page::-webkit-scrollbar { display: none; }
-        .prec-group { }
-        .prec-month-header { display: flex; align-items: center; gap: 0; padding: 20px 24px 8px; }
-        .prec-group:first-child .prec-month-header { padding-top: 24px; }
-        .prec-month-text { font-size: 16px; color: #333333; font-weight: 500; line-height: 28px; }
-        .prec-month-arrow { width: 28px; height: 28px; flex-shrink: 0; }
-        .prec-card-container { background: #FFFFFF; padding: 12px 24px; display: flex; flex-direction: column; gap: 12px; }
-        .prec-card-container:has(.prec-divider) { padding-top: 8px; padding-bottom: 8px; gap: 8px; }
-        .prec-card { display: flex; align-items: center; padding: 12px 0; justify-content: space-between; cursor: pointer; }
-        .prec-card-text { display: flex; flex-direction: column; justify-content: center; gap: 12px; flex: 1; min-width: 0; }
-        .prec-card-name-row { display: flex; align-items: center; gap: 4px; }
-        .prec-card-icon { width: 28px; height: 28px; border-radius: 16px; background: rgba(102, 102, 102, 0.04); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .prec-card-icon img { width: 16px; height: 16px; }
-        .prec-card-name { font-size: 16px; color: #333333; font-weight: 500; line-height: 28px; }
-        .prec-card-info { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-        .prec-card-period { font-size: 14px; color: #828282; font-weight: 400; line-height: 24px; letter-spacing: 0.0143em; width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .prec-card-time { font-size: 12px; color: #828282; font-weight: 400; line-height: 20px; letter-spacing: 0.0167em; width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .prec-card-amount-wrap { display: flex; align-items: center; flex-shrink: 0; }
-        .prec-card-amount { font-size: 16px; color: #333333; font-weight: 500; line-height: 28px; text-align: right; }
-        .prec-card-arrow { width: 20px; height: 20px; flex-shrink: 0; }
-        .prec-divider { height: 1px; background: #F5F5F5; }
-        .prec-home-indicator { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; background: #000000; border-radius: 100px; }
-        /* ====== 缴费记录-账单详情页 ====== */
-        .rbd-page { background: #F9F9F9; width: 100%; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-        .rbd-page::-webkit-scrollbar { display: none; }
-        .rbd-card { background: #FFFFFF; padding: 24px 24px 16px; display: flex; flex-direction: column; gap: 20px; }
-        .rbd-amount-block { display: flex; flex-direction: column; gap: 4px; }
-        .rbd-amount-label { font-size: 14px; color: #333333; font-weight: 400; line-height: 24px; text-align: center; }
-        .rbd-amount-value { font-size: 24px; color: #333333; font-weight: 500; line-height: 36px; text-align: center; }
-        .rbd-list { display: flex; flex-direction: column; }
-        .rbd-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 0px; gap: 12px; }
-        .rbd-item-label { font-size: 14px; color: #828282; font-weight: 500; line-height: 24px; flex-shrink: 0; }
-        .rbd-item-value { font-size: 14px; color: #333333; font-weight: 400; line-height: 24px; text-align: right; letter-spacing: 0.0143em; white-space: pre-line; }
-        .rbd-item-link { cursor: pointer; }
-        .rbd-item-value-arrow { display: flex; align-items: center; gap: 4px; }
-        .rbd-item-value-arrow .rbd-item-value { white-space: pre-line; }
-        .rbd-item-value-arrow img { width: 20px; height: 20px; flex-shrink: 0; }
-        /* ====== 缴费记录-账单月份明细页 ====== */
-        .rmd-page { background: #F9F9F9; width: 100%; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-        .rmd-page::-webkit-scrollbar { display: none; }
-        .rmd-title { display: flex; flex-direction: column; gap: 8px; padding: 12px 24px 16px; }
-        .rmd-title-main { font-size: 24px; color: #333333; font-weight: 500; line-height: 36px; }
-        .rmd-title-period { font-size: 14px; color: #333333; font-weight: 400; line-height: 24px; }
-        .rmd-section { background: #FFFFFF; padding: 8px 24px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
-        .rmd-section-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 4px; }
-        .rmd-section-month { font-size: 16px; color: #333333; font-weight: 500; line-height: 28px; }
-        .rmd-section-amount { font-size: 14px; color: #333333; font-weight: 400; line-height: 24px; }
-        .rmd-item { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px; gap: 12px; }
-        .rmd-item-label { font-size: 14px; color: #333333; font-weight: 400; line-height: 24px; }
-        .rmd-item-value { font-size: 14px; color: #333333; font-weight: 400; line-height: 24px; text-align: right; }
         /* ====== 回馈金页 ====== */
         .pr-page { background: #F9F9F9; width: 100%; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; }
         .pr-page::-webkit-scrollbar { display: none; }
@@ -4430,7 +4212,6 @@
         /* ====== 分类页（Figma 14:3164）====== */
         .cat-page { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; background: #FFFFFF; position: relative; overflow: hidden; }
         .cat-head { flex-shrink: 0; background: #F9F9F9; padding: 8px; display: flex; align-items: center; gap: 12px; }
-        .cat-back { width: 23px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
         .cat-search { flex: 1; min-width: 0; height: 32px; background: #FFFFFF; border: 1px solid #F5F5F5; border-radius: 24px; box-shadow: 0 0 2px rgba(0, 0, 0, 0.04); display: flex; align-items: center; gap: 4px; padding: 0 16px; }
         .cat-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-family: inherit; font-size: 14px; line-height: 24px; color: #1D1D1D; padding: 0; }
         .cat-search input::placeholder { color: #828282; }
@@ -20113,7 +19894,7 @@
     <div class="app-container">
         <div class="sidebar">
             <div class="sidebar-header">
-                <h1>业主端小程序V2.0</h1>
+                <h1>商城小程序V1.0</h1>
             </div>
             <div class="menu-section">
                 <div class="menu-title">主导航</div>
@@ -20150,26 +19931,6 @@
                     </div>
                 </div>
                 <div class="menu-group">
-                    <div class="menu-item expandable" data-page="access">
-                        <span>
-                            <i class="fa fa-sign-in"></i>
-                            <span>通行页</span>
-                        </span>
-                        <i class="fa fa-chevron-right expand-icon"></i>
-                    </div>
-                    <div class="sub-menu">
-                        <div class="menu-item" data-subpage="access-home">
-                            <span>通行首页</span>
-                        </div>
-                        <div class="menu-item" data-subpage="access-face">
-                            <span>人脸录入</span>
-                        </div>
-                        <div class="menu-item" data-subpage="access-nfc">
-                            <span>NFC钥匙</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="menu-group">
                     <div class="menu-item expandable expanded" data-page="profile">
                         <span>
                             <i class="fa fa-user"></i>
@@ -20181,7 +19942,6 @@
                         <div class="menu-item" data-subpage="profile-home">
                             <span>个人中心</span>
                         </div>
-                        <div class="menu-item" data-subpage="profile-payment-list">物业缴费</div>
                         <div class="menu-item" data-subpage="profile-rebate-all">回馈金</div>
                         <div class="menu-item" data-subpage="profile-shopping-all">购物金</div>
                         <div class="menu-item" data-subpage="profile-coupon-v2-all">优惠券（V2）</div>
@@ -20217,9 +19977,9 @@
                 <div class="breadcrumb">
                     <a href="#">原型注解</a>
                     <span>&gt;</span>
-                    <a href="#" id="breadcrumb-main">我的页</a>
+                    <a href="#" id="breadcrumb-main">商城</a>
                     <span>&gt;</span>
-                    <span id="breadcrumb-sub">账单详情</span>
+                    <span id="breadcrumb-sub">商城首页</span>
                 </div>
                 <div class="page-tabs" id="page-tabs" style="display: none;">
                     <div class="page-tab" data-tab="shop-home">商城首页</div>
@@ -20227,14 +19987,7 @@
                     <div class="page-tab" data-tab="shop-member-code">会员码页</div>
                     <div class="page-tab" data-tab="shop-wecom">添加企微页</div>
                 </div>
-                <div class="page-tabs" id="payment-page-tabs" style="display: flex;">
-                    <div class="page-tab tab-payment" data-tab="profile-payment-list">1.1 缴费列表</div>
-                    <div class="page-tab tab-payment" data-tab="profile-payment">1.2 确认支付</div>
-                    <div class="page-tab tab-payment" data-tab="property-bill">2.1 房屋账单</div>
-                    <div class="page-tab tab-payment" data-tab="bill-month-detail">2.2 房屋账单/账单明细</div>
-                    <div class="page-tab tab-payment" data-tab="payment-records">3.1 缴费记录</div>
-                    <div class="page-tab tab-payment active" data-tab="record-bill-detail">3.2 缴费/缴费详情</div>
-                    <div class="page-tab tab-payment" data-tab="record-month-detail">3.3 缴费/缴费详情/账单明细</div>
+                <div class="page-tabs" id="payment-page-tabs" style="display: none;">
                     <div class="page-tab tab-rebate" data-tab="profile-rebate-all">4.1 全部</div>
                     <div class="page-tab tab-rebate" data-tab="profile-rebate-earned">4.2 已获得</div>
                     <div class="page-tab tab-rebate" data-tab="profile-rebate-deducted">4.3 已扣除</div>
@@ -20266,76 +20019,27 @@
                     </div>
                     <div class="mobile-header" style="display: flex;">
                         <img class="mobile-header-back" src="figma-images/navbar-left-back.svg" alt="" style="cursor: pointer;">
-                        <span class="mobile-header-title" id="mobile-title">账单详情</span>
+                        <span class="mobile-header-title" id="mobile-title">徕芙会员优选</span>
                         <div class="mobile-header-service" style="cursor: pointer;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 13.5V13a7.5 7.5 0 0 1 15 0v0.5" stroke="#1D1D1D" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 12.5h1.8a1 1 0 0 1 1 1v3.2a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1v-4.2z" fill="#1D1D1D"/><path d="M19.5 12.5h-1.8a1 1 0 0 0-1 1v3.2a1 1 0 0 0 1 1h0.8a1 1 0 0 0 1-1v-4.2z" fill="#1D1D1D"/><path d="M17.5 17.8v.4a2.3 2.3 0 0 1-2.3 2.3H12.5" stroke="#1D1D1D" stroke-width="1.5" stroke-linecap="round"/></svg></div>
                         <img class="mobile-header-more" src="figma-images/navbar-right-more.svg" alt="" style="cursor: pointer;">
                     </div>
                     <div class="mobile-content custom-render" id="mobile-content" style="">
-                    <div class="rbd-page">
-                        <div class="rbd-card">
-                            <div class="rbd-amount-block">
-                                <span class="rbd-amount-label">实付金额</span>
-                                <span class="rbd-amount-value">￥159.08</span>
-                            </div>
-                            <div class="rbd-list">
-                        <div class="rbd-item">
-                            <span class="rbd-item-label">订单号</span>
-                            <span class="rbd-item-value">TC12366667894</span>
-                        </div>
-                        <div class="rbd-item">
-                            <span class="rbd-item-label">缴费房屋</span>
-                            <span class="rbd-item-value">金领国际1-1-1001</span>
-                        </div>
-                        <div class="rbd-item">
-                            <span class="rbd-item-label">账单类型</span>
-                            <span class="rbd-item-value">物业费</span>
-                        </div>
-                            <div class="rbd-item rbd-item-link" data-action="go-month-detail">
-                                <span class="rbd-item-label">账单月份</span>
-                                <div class="rbd-item-value-arrow">
-                                    <span class="rbd-item-value">2026年10月，2026年11月，2026年12月...</span>
-                                    <img src="figma-images/icon-arrow-right-s-line.svg" alt="">
-                                </div>
-                            </div>
-                        <div class="rbd-item">
-                            <span class="rbd-item-label">订单总金额</span>
-                            <span class="rbd-item-value">￥167.45</span>
-                        </div>
-                        <div class="rbd-item">
-                            <span class="rbd-item-label">回馈金抵扣</span>
-                            <span class="rbd-item-value">￥8.37</span>
-                        </div>
-                        <div class="rbd-item">
-                            <span class="rbd-item-label">实付金额</span>
-                            <span class="rbd-item-value">￥159.08</span>
-                        </div>
-                        <div class="rbd-item">
-                            <span class="rbd-item-label">支付方式</span>
-                            <span class="rbd-item-value">微信支付</span>
-                        </div>
-                        <div class="rbd-item">
-                            <span class="rbd-item-label">支付时间</span>
-                            <span class="rbd-item-value">2026/12/04 15:21:11</span>
-                        </div>
-                        <div class="rbd-item">
-                            <span class="rbd-item-label">收款单位</span>
-                            <span class="rbd-item-value">物业有限公司</span>
-                        </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
                     <div class="mobile-bottom-nav" data-block="bottom-nav" style="display: none;">
                         <div class="nav-tabs">
-                            <div class="nav-item" data-nav="shop" data-icon="tab-shop">
+                            <div class="nav-item" data-nav="home" data-icon="tab-shop">
                                 <img src="figma-images/tab-shop.svg" alt="">
                                 <span>首页</span>
                             </div>
-                            <div class="nav-item" data-nav="access" data-icon="tab-access">
-                                <img src="figma-images/tab-access.svg" alt="">
-                                <span>通行</span>
+                            <div class="nav-item" data-nav="category" data-icon="tab-category">
+                                <img src="figma-images/tab-category.svg" alt="">
+                                <span>分类</span>
                             </div>
-                            <div class="nav-item active" data-nav="profile" data-icon="tab-profile">
+                            <div class="nav-item" data-nav="cart" data-icon="tab-cart">
+                                <img src="figma-images/tab-cart.svg" alt="">
+                                <span>购物车</span>
+                            </div>
+                            <div class="nav-item" data-nav="profile" data-icon="tab-profile">
                                 <img src="figma-images/tab-profile-active.svg" alt="">
                                 <span>我的</span>
                             </div>
@@ -20345,12 +20049,11 @@
                         </div>
                     </div>
                 </div>
-                <div class="state-controller" id="state-controller" style="display: none;"><div class="state-controller-header"><span class="state-controller-demo-tag">DEMO</span><span class="state-controller-title">场景控制（用于演示不同状态）</span></div><span class="state-controller-label">后台配置：</span><div class="state-tab active" data-state="enabled">开启回馈金功能</div><div class="state-tab" data-state="disabled">关闭回馈金功能</div><div class="state-sub-tabs" id="state-sub-tabs"><span class="state-controller-label">回馈金：</span><div class="state-tab active" data-state="has-balance">回馈金有余额</div><div class="state-tab" data-state="no-balance">回馈金无余额</div></div></div>
             </div>
             <div class="description-panel">
                 <div class="panel-header">
-                    <div class="anno-file" id="panel-file">业主端小程序V2.0-线上商城</div>
-                    <h2 id="panel-title">账单详情</h2>
+                    <div class="anno-file" id="panel-file">商城小程序V1.0-线上商城</div>
+                    <h2 id="panel-title">商城首页</h2>
                     <div class="anno-page-desc" id="panel-desc">点击标注卡片高亮对应区块</div>
                 </div>
                 <div class="panel-tabs">
@@ -20362,81 +20065,9 @@
                 </div>
                 <div class="panel-content" id="panel-content">
                     <div id="panel-interaction" class="panel-section">
-                <div class="interaction-list">
-                            <div class="interaction-card has-target" data-target=".rbd-amount-block">
-                                <div class="interaction-card-header">
-                                    <span class="interaction-num">1</span>
-                                    <span class="interaction-title">实付金额</span>
-                                    <span class="interaction-tag state">状态</span>
-                                </div>
-                                <div class="interaction-content">
-                                    <div class="note-line">展示实付金额（￥155.45，已含回馈金抵扣），居中显示</div>
-                                </div>
-                            </div>
-                            <div class="interaction-card has-target" data-target=".rbd-list">
-                                <div class="interaction-card-header">
-                                    <span class="interaction-num">2</span>
-                                    <span class="interaction-title">账单信息</span>
-                                    <span class="interaction-tag state">状态</span>
-                                </div>
-                                <div class="interaction-content">
-                                    <div class="note-line">展示订单号、缴费房屋、账单类型、账单月份、订单总金额、回馈金抵扣、实付金额、支付方式、支付时间、收款单位</div>
-                                </div>
-                            </div>
-                            <div class="interaction-card has-target" data-target="[data-action=" go-month-detail"]"="">
-                                <div class="interaction-card-header">
-                                    <span class="interaction-num">3</span>
-                                    <span class="interaction-title">账单月份</span>
-                                    <span class="interaction-tag interaction">交互</span>
-                                </div>
-                                <div class="interaction-content">
-                                    <div class="note-line">点击「账单月份」行 → 跳转到账单月份明细页查看按月拆分</div>
-                                </div>
-                            </div>
-                </div>
             </div>
                     <div id="panel-requirement" class="panel-section" style="display: none;">
-                <div class="prd-header">
-                    <div class="prd-title">缴费记录-账单详情 · 产品需求文档</div>
-                    <div class="prd-meta">v1.0 · 业主端小程序 · 2026-08</div>
-                </div>
-                    <div class="prd-section">
-                        <div class="prd-section-title">1. 页面入口</div>
-                        <p>从「缴费记录」→ 点击缴费记录卡片进入</p>
-                    </div>
-                    <div class="prd-section">
-                        <div class="prd-section-title">2. 页面结构</div>
-                        <p>白色卡片（padding 24/24/16）：顶部居中实付金额（24px Medium）</p><p>信息列表：订单号、缴费房屋、账单类型、账单月份（可点击）、订单总金额、回馈金抵扣、实付金额、支付方式、支付时间、收款单位</p><p>label: Gray3 #828282 Medium 14px / value: Gray1 #333 Regular 14px</p>
-                    </div>
-                    <div class="prd-section">
-                        <div class="prd-section-title">3. 月份明细</div>
-                        <p>点击「账单月份」行 → 跳转到月份明细页查看按月拆分的费用</p>
-                    </div>
-                    <div class="prd-section">
-                        <div class="prd-section-title">4. 更新记录</div>
-                        <p><span style="color:#828282;">更新时间：</span>2026年8月7日</p><p><span style="color:#828282;">更新内容：</span>Q3迭代新增缴费记录账单详情页</p>
-                    </div>
-            </div>
                     <div id="panel-status" class="panel-section" style="display: none;">
-                <table class="status-table">
-                    <thead>
-                        <tr>
-                            <th>区块</th>
-                            <th>状态</th>
-                            <th>触发条件</th>
-                            <th>UI 表现</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                            <tr>
-                                <td class="block-name">账单详情</td>
-                                <td>默认</td>
-                                <td>页面加载</td>
-                                <td class="ui-cell">展示实付金额 + 账单信息列表</td>
-                            </tr>
-                    </tbody>
-                </table>
-            </div>
                     <div id="panel-calcrules" class="panel-section" style="display: none;"></div>
                     <div id="panel-refundrules" class="panel-section" style="display: none;"></div>
                 </div>
@@ -20895,7 +20526,7 @@
         const pages = {
             'shop-home': {
                 title: '徕芙会员优选',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopHome',
                 interactionNotes: [
                     { id: 1, title: '登录状态切换', type: 'interaction', target: '#scene-control-home', content: '场景控制器提供三种登录状态切换：未登录 / 已登录 / 扫码进入\n• 未登录：展示"登录成为会员"引导卡 + "成为会员"按钮\n• 已登录：展示会员信息卡（脱敏手机号+会员标签+会员码入口）\n• 扫码进入：渲染未登录态首页 + 自动弹出登录引导弹窗（"去登录"跳登录页，"暂不登录"关闭弹窗）\n搜索栏/Banner/分类入口/功能入口为静态结构，不随状态变化' },
@@ -20905,10 +20536,11 @@
                     { id: 5, title: '功能入口', type: 'interaction', target: '[data-block="mh-func-row"]', content: '功能入口双卡：储值有礼 / 添加企微\n• 储值有礼（需登录）：未登录态点击 → 直接跳转登录页；已登录/扫码态点击 → 跳转我的购物金页\n• 添加企微（无需登录）：任意状态点击 → 直接跳转添加企微页（企微二维码）' },
                     { id: 6, title: '购物车悬浮钮', type: 'interaction', target: '[data-block="mh-cart-fab"]', content: '购物车悬浮钮（含数量角标"2"）\n未登录态点击 → 直接跳转登录页（需登录）\n已登录态点击 → Toast"购物车（演示）"' },
                     { id: 7, title: '搜索与客服', type: 'interaction', target: '[data-block="mh-search-bar"]', content: '点击搜索框或"搜索"按钮 → 跳转搜索页（搜索无需登录，加购商品时才跳转登录页）\n点击右侧客服图标 → Toast"在线客服（演示）"（企微会话入口，无需登录）' },
+                    { id: 8, title: '底部导航（首页 Tab）', type: 'state', target: '[data-block="bottom-nav"]', content: '商城小程序底部主导航为 4 个 Tab：首页 / 分类 / 购物车 / 我的\n首页为「首页」Tab 主页（高亮），通过底部导航切换四个一级页面' },
                 ],
                 requirementDoc: {
                     title: '商城首页需求文档',
-                    meta: 'v1.2 · 2026-09-17 · 电商/零售 · C端用户',
+                    meta: 'v1.3 · 2026-12-14 · 电商/零售 · C端用户',
                     sections: [
                         { title: '1.0 需求背景', paragraphs: ['商城首页是用户进入小程序的第一屏，需根据登录状态展示不同内容，引导未登录用户注册转化，已登录用户进入留存运营。', '三种登录状态：未登录（游客）、已登录（会员）、线下扫码进入（门店扫码进入小程序）。'] },
                         { title: '2.0 页面入口', paragraphs: ['底部导航「首页」Tab', '小程序启动默认页'] },
@@ -20940,7 +20572,7 @@
             },
             'shop-login': {
                 title: '登录',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopLogin',
                 interactionNotes: [
                     { id: 1, title: '进入方式', type: 'interaction', target: '[data-action="mh-become-member"]', content: '商城首页（未登录态）点击"成为会员"按钮 → 跳转登录页\n登录引导弹窗点击"去登录" → 跳转登录页\n线下扫码进入（未登录态）→ 弹窗"去登录" → 跳转登录页' },
@@ -20970,7 +20602,7 @@
             },
             'shop-member-code': {
                 title: '会员码',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopMemberCode',
                 interactionNotes: [
                     { id: 1, title: '进入方式', type: 'interaction', target: '[data-action="mh-show-member-code"]', content: '商城首页（已登录态）点击"会员码"入口 → 跳转会员码页' },
@@ -20992,7 +20624,7 @@
             },
             'shop-wecom': {
                 title: '徕芙会员专属福利官',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopWecom',
                 interactionNotes: [
                     { id: 1, title: '进入方式', type: 'interaction', target: '[data-action="mh-func-wecom"]', content: '商城首页（任意登录状态）点击"添加企微"功能卡 → 跳转添加企微页（无需登录）' },
@@ -21022,7 +20654,7 @@
             },
             'shop-search': {
                 title: '搜索商品',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopSearch',
                 placeholder: { icon: 'fa fa-search', title: '搜索商品页', desc: '支持关键词搜索、历史记录、热门搜索等功能' },
                 interactionNotes: [
@@ -21114,7 +20746,7 @@
             },
             'shop-category': {
                 title: '全部分类',
-                mainNav: 'shop',
+                mainNav: 'category',
                 render: 'shopCategory',
                 placeholder: { icon: 'fa fa-th-large', title: '分类页', desc: '展示商品分类列表，支持分类筛选和浏览' },
                 interactionNotes: [
@@ -21127,7 +20759,7 @@
                     { id: 7, title: '商品卡', type: 'state', target: '.cat-product', content: '商品图 80×80 圆角、名称单行省略、权益标签「赚N积分+X回馈金」（积分=价格向下取整，回馈金=价格×5%四舍五入到 1 位小数）、红色价格 + 圆形加购按钮' },
                     { id: 8, title: '加入购物车', type: 'interaction', target: '.cat-add', content: '点击圆形「+」按钮将商品加入购物车，按钮右上角显示红色数量角标（同一商品累加）。加购不跳转页面，仅更新角标与底部购物车操作栏。加购写入商城购物车（与购物车页共用同一份数据），加购商品默认勾选，返回购物车页可见' },
                     { id: 9, title: '底部购物车操作栏（始终显示）', type: 'state', target: '.cat-cartbar', content: '操作栏常驻显示：左侧购物袋图标 + 右侧「去购物车」按钮，中间为合计金额。三种状态：① 购物车内有选中商品——合计显示已选中商品的金额合计；② 购物车内有商品但均未选中——购物袋显示红色数量角标（全车商品总件数），合计显示 ¥0；③ 购物车内无商品——购物袋无角标，合计显示 ¥0。点击购物袋图标或「去购物车」按钮均跳转购物车页' },
-                    { id: 10, title: '返回', type: 'interaction', target: '.cat-back', content: '点击左上角返回箭头回到商城首页。分类页为二级页面，隐藏底部主导航' }
+                    { id: 10, title: '底部导航（分类 Tab）', type: 'state', target: '.mobile-bottom-nav', content: '分类页为底部导航「分类」Tab 的主页：进入分类页时底部导航显示且「分类」Tab 高亮；无返回箭头（一级页面），通过底部导航在 首页/分类/购物车/我的 之间切换' }
                 ],
                 requirementDoc: {
                     title: '分类页需求文档',
@@ -21135,7 +20767,7 @@
                     sections: [
                         { title: '1.0 页面结构', paragraphs: [
                             '依据 Figma 设计稿 node 14-3164 实现，商品数据为模拟真实数据（以新鲜零食为主），一级 / 二级分类与商品图、商品名一一对应。',
-                            '顶部：返回箭头 + 搜索框 + 右侧胶囊按钮。',
+                            '顶部：搜索框 + 右侧胶囊按钮（一级页面无返回箭头）。',
                             '一级分类横向滑动条（含「展开」入口，展开为「全部分类」面板）。',
                             '主体左右分栏：左侧二级分类导航（80px，灰底）、右侧商品区（白底，含排序栏 + 多个二级分类区块）。',
                             '底部购物车操作栏（浮层，始终显示）。',
@@ -21158,7 +20790,7 @@
                     ]
                 },
                 statusList: [
-                    { block: '页面框架', state: '页面入口', trigger: '左侧菜单「分类页」', ui: '顶部返回 + 搜索 + 右侧胶囊按钮；隐藏底部主导航' },
+                    { block: '页面框架', state: '页面入口', trigger: '底部导航「分类」Tab / 左侧菜单「分类页」/ 首页分类入口', ui: '顶部搜索 + 右侧胶囊按钮；底部主导航显示且「分类」Tab 高亮' },
                     { block: '一级分类', state: '默认（前6个）', trigger: '首次进入', ui: '横向滑动：新鲜零食、现烤烘焙、卤味熟食、果干蜜饯、坚果炒货、饮品乳品' },
                     { block: '一级分类', state: '选中', trigger: '点击某一级分类', ui: '图标深色渐变 + 蓝描边；名称标签品牌蓝底白字' },
                     { block: '一级分类', state: '展开', trigger: '点击右侧「展开」', ui: '顶部滑下半屏白色浮层（底部圆角 + 灰色遮罩）：标题 + 胶囊按钮、9 个分类 5 列宫格、底部「收起 ︿」；选中项图标蓝描边 + 名称蓝色标签' },
@@ -21178,7 +20810,7 @@
             },
             'shop-detail': {
                 title: '商品详情',
-                mainNav: 'shop',
+                mainNav: 'home',
                 placeholder: { icon: 'fa fa-info-circle', title: '商品详情页', desc: '展示商品详细信息、图片、价格、评价等内容' },
                 interactionNotes: [],
                 requirementDoc: null,
@@ -21186,7 +20818,7 @@
             },
             'shop-cart': {
                 title: '购物车',
-                mainNav: 'shop',
+                mainNav: 'cart',
                 render: 'shopCart',
                 placeholder: { icon: 'fa fa-shopping-cart', title: '购物车页', desc: '展示已加入购物车的商品列表，支持管理和结算' },
                 interactionNotes: [
@@ -21195,7 +20827,8 @@
                     { id: 3, title: '数量调整', type: 'interaction', target: '.cart-qty-btn', content: '点击 + / − 调整商品数量，实时更新券后合计与优惠券可用性判断；数量减至0时商品移出购物车' },
                     { id: 4, title: '券抵扣展示', type: 'state', target: '.cart-bottom-bar', content: '购物车页不单独展示优惠券行，券信息通过底部栏与金额明细弹窗体现：底部栏显示"券后合计"（勾选商品总额-券抵扣）与副文案"共减¥X"；金额明细弹窗中显示券抵扣行（按券类型标注满减券/无门槛抵扣券/折扣券，不可用时显示"不可用"）。券取值跨页同步：结算页已选券优先，其次适用商品页带入的券；结算页选"不使用优惠券"后返回时不再计算抵扣' },
                     { id: 5, title: '金额明细弹窗', type: 'interaction', target: '[data-action="cart-show-detail"]', content: '点击底部价格区展开金额明细弹窗（再次点击箭头可收起）：商品总额（已选项数）、券抵扣（按券类型显示满减券/无门槛抵扣券/折扣券，不可用时显示"不可用"）、券后合计。购物车页不计算配送费，明细中不含配送费项。箭头方向随弹窗状态切换：未展开向上▴、展开后向下▾' },
-                    { id: 6, title: '去结算', type: 'interaction', target: '[data-action="cart-go-checkout"]', content: '仅携带勾选商品与优惠券跳转确认订单页；未勾选任何商品时拦截并提示"请选择要结算的商品"' }
+                    { id: 6, title: '去结算', type: 'interaction', target: '[data-action="cart-go-checkout"]', content: '仅携带勾选商品与优惠券跳转确认订单页；未勾选任何商品时拦截并提示"请选择要结算的商品"' },
+                    { id: 7, title: '底部导航（购物车 Tab）', type: 'state', target: '.mobile-bottom-nav', content: '购物车页为底部导航「购物车」Tab 的主页：进入购物车页时底部导航显示且「购物车」Tab 高亮；顶部导航无返回箭头（一级页面），通过底部导航在 首页/分类/购物车/我的 之间切换' }
                 ],
                 requirementDoc: null,
                 statusList: [
@@ -21212,7 +20845,7 @@
             },
             'shop-checkout': {
                 title: '确认订单',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopCheckout',
                 placeholder: { icon: 'fa fa-file-text', title: '确认订单页', desc: '确认订单信息、收货地址、支付方式等' },
                 // ====== 极速达（默认） ======
@@ -21230,7 +20863,7 @@
                 ],
                 requirementDoc: {
                     title: '确认订单页（极速达场景）',
-                    meta: 'v1.0 · 业主端小程序 · 2026-08',
+                    meta: 'v1.0 · 商城小程序 · 2026-08',
                     sections: [
                         { title: '1. 页面定位', paragraphs: ['用户在购物车点击结算后进入。用于确认订单信息、选择配送方式、查看价格明细并完成支付。'] },
                         { title: '2. 配送方式', paragraphs: ['支持"极速达"和"站点自提"两种方式。默认选中"极速达"。切换方式时地址栏和配送费联动更新。'] },
@@ -21294,7 +20927,7 @@
                 ],
                 pickupRequirementDoc: {
                     title: '确认订单页（站点自提场景）',
-                    meta: 'v1.0 · 业主端小程序 · 2026-08',
+                    meta: 'v1.0 · 商城小程序 · 2026-08',
                     sections: [
                         { title: '1. 页面定位', paragraphs: ['用户在购物车点击结算后进入。用于确认订单信息、选择配送方式、查看价格明细并完成支付。'] },
                         { title: '2. 配送方式', paragraphs: ['支持"极速达"和"站点自提"两种方式。切换方式时地址栏和配送费联动更新。'] },
@@ -21328,7 +20961,7 @@
             },
             'shop-checkout-v2': {
                 title: '确认订单（V2）',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopCheckoutV2',
                 placeholder: { icon: 'fa fa-file-text', title: '确认订单页', desc: '确认订单信息、收货地址、支付方式等' },
                 // ====== 配送到家（默认） ======
@@ -21346,7 +20979,7 @@
                 ],
                 requirementDoc: {
                     title: '确认订单页（配送到家场景）',
-                    meta: 'v1.0 · 业主端小程序 · 2026-08',
+                    meta: 'v1.0 · 商城小程序 · 2026-08',
                     sections: [
                         { title: '1. 页面定位', paragraphs: ['用户在购物车点击结算后进入。用于确认订单信息、选择配送方式、查看价格明细并完成支付。'] },
                         { title: '2. 配送方式', paragraphs: ['支持"配送到家"和"站点自提"两种方式。默认选中"配送到家"。切换方式时地址栏和配送费联动更新。'] },
@@ -21393,7 +21026,7 @@
                 ],
                 pickupRequirementDoc: {
                     title: '确认订单页（站点自提场景）',
-                    meta: 'v1.0 · 业主端小程序 · 2026-08',
+                    meta: 'v1.0 · 商城小程序 · 2026-08',
                     sections: [
                         { title: '1. 页面定位', paragraphs: ['用户在购物车点击结算后进入。用于确认订单信息、选择配送方式、查看价格明细并完成支付。'] },
                         { title: '2. 配送方式', paragraphs: ['支持"配送到家"和"站点自提"两种方式。切换方式时地址栏和配送费联动更新。'] },
@@ -21425,7 +21058,7 @@
             },
             'shop-address-add': {
                 title: '新增收货地址',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopAddressAdd',
                 placeholder: { icon: 'fa fa-map-marker', title: '新增收货地址', desc: '填写收货人、手机号、收货地址等信息' },
                 interactionNotes: [
@@ -21441,7 +21074,7 @@
             },
             'shop-address-map': {
                 title: '选择收货地址',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopAddressMap',
                 placeholder: { icon: 'fa fa-map', title: '选择收货地址', desc: '地图定位 + 附近地址列表选择' },
                 interactionNotes: [
@@ -21470,7 +21103,7 @@
             },
             'shop-city-select': {
                 title: '选择城市',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopCitySelect',
                 placeholder: { icon: 'fa fa-building', title: '选择城市', desc: '选择当前支持配送的城市' },
                 interactionNotes: [
@@ -21482,7 +21115,7 @@
             },
             'shop-address-station': {
                 title: '选择配送点',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopAddressStation',
                 placeholder: { icon: 'fa fa-map-pin', title: '选择配送点', desc: '次日达仅支持已开通服务的小区' },
                 interactionNotes: [
@@ -21494,7 +21127,7 @@
             },
             'shop-orders': {
                 title: '我的订单',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrders',
                 interactionNotes: [
                     { id: 1, title: '状态Tab', type: 'interaction', target: '[data-block="orders-status-tabs"]', content: '「全部/待付款/待发货/待收货/待评价」五个Tab，点击按状态筛选订单\n待付款订单显示支付倒计时，超时后订单自动关闭\n待评价Tab无订单数据，展示空状态+「逛一逛」入口，点击跳转商城首页\n已完成订单仅在「全部」Tab中展示' },
@@ -21547,7 +21180,7 @@
             },
             'shop-orders-v2': {
                 title: '我的订单',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrdersV2',
                 interactionNotes: [
                     { id: 1, title: '订单类型Tab', type: 'interaction', target: '[data-block="orders-type-tabs"]', content: '「全部/配送到家/站点自提/赠品兑换」Tab，点击切换对应类型的订单列表\n类型Tab与状态Tab叠加筛选，如选中「配送到家」+「待付款」则仅展示配送到家的待付款订单\n当前筛选无订单时显示空态提示「暂无相关订单」' },
@@ -21588,7 +21221,7 @@
             },
             'shop-order-detail-home-pay': {
                 title: '订单详情',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrderDetailHomePay',
                 interactionNotes: [
                     { id: 1, title: '状态头部', type: 'state', target: '.od-status-bar', content: '展示「待付款」+倒计时，提示订单即将关闭请及时支付' },
@@ -21605,7 +21238,7 @@
             },
             'shop-order-detail-home-ship': {
                 title: '订单详情',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrderDetailHomeShip',
                 interactionNotes: [
                     { id: 1, title: '状态头部', type: 'state', target: '.od-status-bar', content: '展示「待发货」，提示商品准备中' },
@@ -21622,7 +21255,7 @@
             },
             'shop-order-detail-home-receive': {
                 title: '订单详情',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrderDetailHomeReceive',
                 interactionNotes: [
                     { id: 1, title: '状态头部', type: 'state', target: '.od-status-bar', content: '待收货订单按骑手履约子状态展示标题：\n骑手正赶往门店：副文案「商品在路上了」\n配送中：副文案「商品在路上了」\n（从订单列表对应状态的卡片进入详情页，展示对应子状态文案）' },
@@ -21644,7 +21277,7 @@
             },
             'shop-order-detail-home-done': {
                 title: '订单详情',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrderDetailHomeDone',
                 interactionNotes: [
                     { id: 1, title: '状态头部', type: 'state', target: '.od-status-bar', content: '展示「已完成」，提示订单已签收' },
@@ -21661,7 +21294,7 @@
             },
             'shop-order-detail-home-coupon': {
                 title: '订单详情',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrderDetailHomeCoupon',
                 interactionNotes: [
                     { id: 1, title: '状态头部', type: 'state', target: '.od-status-bar', content: '展示「已完成」，提示订单已签收' },
@@ -21677,7 +21310,7 @@
             },
             'shop-order-detail-pickup-pay': {
                 title: '订单详情',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrderDetailPickupPay',
                 interactionNotes: [
                     { id: 1, title: '状态头部', type: 'state', target: '.od-status-bar', content: '展示「待付款」+倒计时，提示订单即将关闭请及时支付' },
@@ -21694,7 +21327,7 @@
             },
             'shop-order-detail-pickup-ship': {
                 title: '订单详情',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrderDetailPickupShip',
                 interactionNotes: [
                     { id: 1, title: '状态头部', type: 'state', target: '.od-status-bar', content: '展示「待发货」，提示商品准备中' },
@@ -21711,7 +21344,7 @@
             },
             'shop-order-detail-pickup-receive': {
                 title: '订单详情',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrderDetailPickupReceive',
                 interactionNotes: [
                     { id: 1, title: '状态头部', type: 'state', target: '.od-status-bar', content: '展示「待自提」，提示商品已到自提点请及时到站点自提' },
@@ -21728,7 +21361,7 @@
             },
             'shop-order-detail-pickup-done': {
                 title: '订单详情',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrderDetailPickupDone',
                 interactionNotes: [
                     { id: 1, title: '状态头部', type: 'state', target: '.od-status-bar', content: '展示「已完成」，提示订单已签收' },
@@ -21745,7 +21378,7 @@
             },
             'shop-order-detail-gift-done': {
                 title: '订单详情',
-                mainNav: 'shop',
+                mainNav: 'home',
                 render: 'shopOrderDetailGiftDone',
                 interactionNotes: [
                     { id: 1, title: '状态头部', type: 'state', target: '.od-status-bar', content: '展示「已完成」，提示「赠品兑换成功，感谢您的支持！」' },
@@ -21774,30 +21407,6 @@
                     { block: '删除订单', state: '已删除', trigger: '点击「删除订单」并确认', ui: 'Toast「订单已删除」，返回订单列表' }
                 ]
             },
-            'access-home': {
-                title: '通行',
-                mainNav: 'access',
-                placeholder: { icon: 'fa fa-key', title: '通行首页', desc: '展示门禁、电梯、访客等通行功能入口' },
-                interactionNotes: [],
-                requirementDoc: null,
-                statusList: []
-            },
-            'access-face': {
-                title: '人脸录入',
-                mainNav: 'access',
-                placeholder: { icon: 'fa fa-user-circle', title: '人脸录入', desc: '人脸信息录入和管理功能' },
-                interactionNotes: [],
-                requirementDoc: null,
-                statusList: []
-            },
-            'access-nfc': {
-                title: 'NFC钥匙',
-                mainNav: 'access',
-                placeholder: { icon: 'fa fa-credit-card', title: 'NFC钥匙', desc: 'NFC钥匙开通和管理功能' },
-                interactionNotes: [],
-                requirementDoc: null,
-                statusList: []
-            },
             'profile-home': {
                 title: '我的',
                 mainNav: 'profile',
@@ -21807,15 +21416,14 @@
                     { id: 1, title: '用户信息区', type: 'state', target: '[data-block="user-info"]', content: '未登录：展示「立即登录」按钮，点击触发登录流程\n已登录：展示手机号（脱敏）+「设置」入口\n点击头像/用户名 → 跳转个人信息编辑页\n点击「设置」→ 跳转设置页' },
                     { id: 2, title: '会员信息卡片', type: 'state', target: '[data-block="member-card"]', content: '未登录：显示「登录查看会员等级」，积分/回馈金/购物金/优惠券均为 0（购物金未登录时显示0，登录后显示具体金额）\n未开通：显示「V2白银会员」等级名称\n已开通/临期：显示「徕芙社区卡」+ 会员等级标签\n点击「会员中心」→ 跳转会员中心页' },
                     { id: 3, title: '到期提醒', type: 'state', target: '[data-block="living-card"]', content: '仅临期态展示\n显示到期倒计时天数\n点击「立即续费」→ 跳转续费/会员开通页' },
-                    { id: 4, title: '物业服务入口', type: 'interaction', target: '[data-block="services"]', content: '9 个功能入口：我的房屋 / 物业缴费 / 我的车位 / 物业报修 / 我的押金 / 住户审核 / 实名认证 / 反馈建议 / 邻里互助\n点击各入口 → 跳转对应功能页<div><br></div><div><br></div>' },
-                    { id: 5, title: '我的订单入口', type: 'interaction', target: '[data-block="orders"]', content: '5 个订单状态入口：待付款 / 待发货 / 待收货 / 待评价 / 售后\n待付款显示数量徽标\n点击入口 → 跳转「我的订单页」对应状态\n点击「全部订单」→ 跳转订单全列表' },
-                    { id: 6, title: '底部 Tab 导航', type: 'state', target: '[data-block="bottom-nav"]', content: '3 个 Tab：商城 / 通行 / 我的\n当前处于「我的」Tab' }
+                    { id: 4, title: '我的订单入口', type: 'interaction', target: '[data-block="orders"]', content: '5 个订单状态入口：待付款 / 待发货 / 待收货 / 待评价 / 售后\n待付款显示数量徽标\n点击入口 → 跳转「我的订单页」对应状态\n点击「全部订单」→ 跳转订单全列表' },
+                    { id: 5, title: '底部 Tab 导航', type: 'state', target: '[data-block="bottom-nav"]', content: '4 个 Tab：首页 / 分类 / 购物车 / 我的\n当前处于「我的」Tab' }
                 ],
                 requirementDoc: {
                     title: '个人中心 · 产品需求文档',
-                    meta: 'v2.0 · 业主端小程序 · 2026-07',
+                    meta: 'v2.0 · 商城小程序 · 2026-07',
                     sections: [
-                        { title: '1. 功能概述', paragraphs: ['「我的」Tab 主页，展示用户信息、会员权益、物业服务入口和订单快捷入口。', '页面包含 5 种状态：未登录、未开通（已登录未开通会员服务）、已开通（会员服务生效中）、临期（会员即将到期）、过期（会员已过期）。'] },
+                        { title: '1. 功能概述', paragraphs: ['「我的」Tab 主页，展示用户信息、会员权益和订单快捷入口。', '页面包含 5 种状态：未登录、未开通（已登录未开通会员服务）、已开通（会员服务生效中）、临期（会员即将到期）、过期（会员已过期）。'] },
                         { title: '2. 状态说明', table: { headers: ['状态', '触发条件', '页面表现'], rows: [
                             ['未登录', '用户未登录', '用户信息区显示「立即登录」；会员信息显示「登录查看会员等级」，数据为 0'],
                             ['未开通', '已登录但未开通会员服务', '显示用户手机号 + 设置入口；会员信息显示「V2白银会员」'],
@@ -21827,7 +21435,6 @@
                         { title: '4. 模块清单', table: { headers: ['模块', '包含内容'], rows: [
                             ['用户信息区', '头像、用户名/登录入口、设置入口'],
                             ['会员信息卡片', '会员等级名称、等级标签、积分/回馈金/购物金/优惠券、会员中心入口'],
-                            ['物业服务', '我的房屋、物业缴费、我的车位、物业报修、我的押金、住户审核、实名认证、反馈建议、邻里互助'],
                             ['我的订单', '待付款、待发货、待收货、待评价、售后']
                         ]}},
                         { title: '5. 更新记录', paragraphs: [
@@ -21859,7 +21466,7 @@
                 render: 'profileRebateAll',
                 interactionNotes: [
                     { id: 1, title: '回馈金金额卡片', type: 'state', target: '[data-block="rebate-amount"]', content: '可用回馈金余额：大字号加粗展示当前用户钱包内已到账、可立即用于抵扣的净余额\n「回馈金规则」链接，点击跳转规则说明页\n预计可到账提示栏：下方圆角白底通栏，文案格式为"X月预计可到账 Y"。固定显示下个月预计到账的。用于展示用户已下单、但尚未确认收货的在途回馈金总额。凡是处于"已付款、待发货、待收货"状态的订单，其预计返利均应计入此处。' },
-                    { id: 2, title: '明细列表卡片', type: 'state', target: '[data-block="rebate-list"]', content: '卡片标题：月份「2026年12月」+ 账单期间「11月26日-12月25日」\n按结算周期分组（上月26日00:00 至 本月25日24:00）\n明细项：左侧标题 + 时间，右侧金额 + 右箭头\n\n1. 抵扣物业费-回馈金减少\n金额来源：min（回馈金余额，物业费应缴金额），1元回馈金抵扣1元\n时间来源：抵扣操作时间\n触发时机：用户在物业费缴费页选择回馈金抵扣并完成支付\n交互：点击跳转至缴费详情页\n\n2. <<商城订单抵扣-回馈金减少>>\n<<金额来源：min（回馈金余额，订单实付金额），1元回馈金抵扣1元>>\n<<时间来源：商城订单支付完成时间>>\n<<触发时机：用户在商城确认订单页选择使用回馈金抵扣并完成支付>>\n<<交互：点击跳转至商城订单详情>>\n\n3. 订单消费-回馈金增加（已到账）\n金额来源：订单实付金额 × 5%（向上取整，保留两位小数）\n时间来源：确认收货时间\n触发时机：用户点击确认收货，或系统执行7天自动确认\n交互：点击跳转至该订单详情\n\n4. 订单消费-回馈金增加（预计返利）\n金额来源：订单实付金额 × 5%（向上取整，保留两位小数）\n时间来源：下单付款时间\n触发时机：订单已付款，但尚未确认收货\n前端显示「预计返利」字样\n交互：点击跳转至该订单详情' },
+                    { id: 2, title: '明细列表卡片', type: 'state', target: '[data-block="rebate-list"]', content: '卡片标题：月份「2026年12月」+ 账单期间「11月26日-12月25日」\n按结算周期分组（上月26日00:00 至 本月25日24:00）\n明细项：左侧标题 + 时间，右侧金额 + 右箭头\n\n1. 抵扣物业费-回馈金减少\n金额来源：min（回馈金余额，物业费应缴金额），1元回馈金抵扣1元\n时间来源：抵扣操作时间\n触发时机：用户在物业费缴费页选择回馈金抵扣并完成支付\n交互：静态展示（缴费流程不在本原型范围，点击不跳转）\n\n2. <<商城订单抵扣-回馈金减少>>\n<<金额来源：min（回馈金余额，订单实付金额），1元回馈金抵扣1元>>\n<<时间来源：商城订单支付完成时间>>\n<<触发时机：用户在商城确认订单页选择使用回馈金抵扣并完成支付>>\n<<交互：点击跳转至商城订单详情>>\n\n3. 订单消费-回馈金增加（已到账）\n金额来源：订单实付金额 × 5%（向上取整，保留两位小数）\n时间来源：确认收货时间\n触发时机：用户点击确认收货，或系统执行7天自动确认\n交互：点击跳转至该订单详情\n\n4. 订单消费-回馈金增加（预计返利）\n金额来源：订单实付金额 × 5%（向上取整，保留两位小数）\n时间来源：下单付款时间\n触发时机：订单已付款，但尚未确认收货\n前端显示「预计返利」字样\n交互：点击跳转至该订单详情' },
                     { id: 3, title: '年月选择弹窗', type: 'interaction', target: '[data-block="date-picker"]', content: '点击卡片标题月份旁的下拉箭头 → 弹出底部年月选择弹窗\n双列滚轮选择器：左侧年份、右侧月份，上下滑动选择\n底部 Cancel/OK 按钮\n点击 OK/Cancel/遮罩 → 关闭弹窗' },
                     { id: 4, title: '页面入口', type: 'interaction', target: '.menu-item[data-subpage="profile-rebate-all"]', content: '从「我的页」→ 会员信息卡片 → 点击「回馈金」数值进入\n或从左侧导航菜单「我的页 → 回馈金」进入\n默认展示「全部」Tab' }
                 ],
@@ -21916,7 +21523,7 @@
                 render: 'profileRebateDeducted',
                 interactionNotes: [
                     { id: 1, title: '回馈金金额卡片', type: 'state', target: '[data-block="rebate-amount"]', content: '可用回馈金余额：大字号加粗展示当前用户钱包内已到账、可立即用于抵扣的净余额\n「回馈金规则」链接，点击跳转规则说明页\n预计可到账提示栏：下方圆角白底通栏，文案格式为"X月预计可到账 Y"。固定显示下个月预计到账的。用于展示用户已下单、但尚未确认收货的在途回馈金总额。凡是处于"已付款、待发货、待收货"状态的订单，其预计返利均应计入此处。' },
-                    { id: 2, title: '已扣除明细列表', type: 'state', target: '[data-block="rebate-list"]', content: '仅展示已扣除记录（抵扣物业费 -金额、<<商城订单抵扣 -金额>>）\n按结算周期分组（上月26日00:00 至 本月25日24:00）\n明细项：左侧标题 + 时间，右侧金额 + 右箭头\n\n1. 抵扣物业费-回馈金减少\n金额来源：min（回馈金余额，物业费应缴金额），1元回馈金抵扣1元\n时间来源：抵扣操作时间\n触发时机：用户在物业费缴费页选择回馈金抵扣并完成支付\n交互：点击跳转至缴费详情页\n\n<<2. 商城订单抵扣-回馈金减少>>\n<<金额来源：min（回馈金余额，订单实付金额），1元回馈金抵扣1元>>\n<<时间来源：商城订单支付完成时间>>\n<<触发时机：用户在商城确认订单页选择使用回馈金抵扣并完成支付>>\n<<交互：点击跳转至商城订单详情>>' },
+                    { id: 2, title: '已扣除明细列表', type: 'state', target: '[data-block="rebate-list"]', content: '仅展示已扣除记录（抵扣物业费 -金额、<<商城订单抵扣 -金额>>）\n按结算周期分组（上月26日00:00 至 本月25日24:00）\n明细项：左侧标题 + 时间，右侧金额 + 右箭头\n\n1. 抵扣物业费-回馈金减少\n金额来源：min（回馈金余额，物业费应缴金额），1元回馈金抵扣1元\n时间来源：抵扣操作时间\n触发时机：用户在物业费缴费页选择回馈金抵扣并完成支付\n交互：静态展示（缴费流程不在本原型范围，点击不跳转）\n\n<<2. 商城订单抵扣-回馈金减少>>\n<<金额来源：min（回馈金余额，订单实付金额），1元回馈金抵扣1元>>\n<<时间来源：商城订单支付完成时间>>\n<<触发时机：用户在商城确认订单页选择使用回馈金抵扣并完成支付>>\n<<交互：点击跳转至商城订单详情>>' },
                     { id: 3, title: '年月选择弹窗', type: 'interaction', target: '[data-block="date-picker"]', content: '点击明细项时间文本 → 弹出底部年月选择弹窗\n双列滚轮：左侧年份、右侧月份，上下滑动选择\n底部 Cancel/OK 按钮' }
                 ],
                 requirementDoc: {
@@ -22547,7 +22154,7 @@
                 ],
                 requirementDoc: {
                     title: '设置页 · 产品需求文档',
-                    meta: 'v1.0 · 业主端小程序 · 2026-07',
+                    meta: 'v1.0 · 商城小程序 · 2026-07',
                     sections: [
                         { title: '1. 功能概述', paragraphs: ['账号、通知、隐私、缓存清理、退出登录等系统设置入口。'] }
                     ]
@@ -22557,201 +22164,6 @@
                     { block: '退出弹窗', state: '显示', trigger: '点击退出', ui: '遮罩 + 二次确认' }
                 ]
             },
-            'profile-payment-list': {
-                title: '物业缴费',
-                mainNav: 'profile',
-                render: 'profilePaymentList',
-                interactionNotes: [
-                    { id: 1, title: '社区选择器', type: 'interaction', target: '[data-action="open-house-switch"]', content: '显示当前社区名称 + 下拉箭头图标，点击弹出「选择小区」底部弹窗' },
-                    { id: 2, title: '小区切换弹窗', type: 'interaction', target: '[data-block="house-mask"]', content: '底部弹窗展示所有小区列表（金领国际/碧海蓝天/万科城市花园/凤凰华庭）\n每项仅显示小区名称，选中项显示对勾图标\n点击小区项 → 切换选中、更新顶部社区名称、关闭弹窗\n点击关闭按钮或遮罩 → 关闭弹窗' },
-                    { id: 3, title: '缴费记录', type: 'interaction', target: '.pml-records-btn', content: '右上角「缴费记录」文字，点击跳转到缴费记录页面' },
-                    { id: 4, title: '房屋账单卡片', type: 'state', target: '[data-block="property-card"]', content: '展示房屋名称、代缴账单期间、全部待缴金额\n有账单的房屋显示「缴费」按钮和「详细账单」链接\n无账单的房屋金额显示￥0.00，无缴费按钮' },
-                    { id: 5, title: '缴费按钮', type: 'interaction', target: '[data-action="pay"]', content: '点击「缴费」按钮 → 跳转到物业缴费详情页（回馈金抵扣流程）' },
-                    { id: 6, title: '详细账单', type: 'interaction', target: '[data-block="detail-link"]', content: '点击「详细账单」→ 跳转到房屋账单页面' }
-                ],
-                requirementDoc: {
-                    title: '物业缴费列表 · 产品需求文档',
-                    meta: 'v1.1 · 业主端小程序 · 2026-08',
-                    sections: [
-                        { title: '1. 页面入口', paragraphs: ['从「我的页」→ 物业服务 → 点击「物业缴费」进入'] },
-                        { title: '2. 社区选择器', paragraphs: ['顶部显示当前社区名称 + 下拉箭头', '点击 → 弹出「选择小区」底部弹窗进行切换'] },
-                        { title: '3. 小区切换弹窗', paragraphs: ['底部弹窗，半透明遮罩', '标题栏「选择小区」+ 关闭按钮', '小区列表：每项仅显示小区名称（无标签、无详细地址）', '选中项右侧显示对勾图标', '点击小区项 → 切换选中、更新顶部社区名称、关闭弹窗'] },
-                        { title: '4. 缴费记录', paragraphs: ['右上角「缴费记录」入口，点击跳转到历史缴费记录页面'] },
-                        { title: '5. 房屋账单卡片', paragraphs: ['每个房屋一张卡片', '• 房屋名称（如：金领国际 1-1-1001）', '• 代缴账单期间（如：代缴账单: 2026年10月~2026年12月）或「待缴账单：无」', '• 全部待缴金额（如：￥167.45）+ 「全部待缴」标签', '• 右上角「详细账单」链接（有待缴时显示）', '• 右下角「缴费」按钮（有待缴时显示）', '无待缴账单的房屋：金额显示￥0.00，不显示缴费按钮'] },
-                        { title: '6. 缴费流程', paragraphs: ['点击「缴费」→ 跳转到物业缴费详情页', '详情页支持回馈金抵扣、选择支付方式、确认支付'] },
-                        { title: '7. 更新记录', paragraphs: ['<span style="color:#828282;">更新时间：</span>2026年8月10日', '<span style="color:#828282;">更新内容：</span>按设计稿优化卡片结构与社区选择器，新增房屋切换弹窗交互', '<span style="color:#828282;">更新时间：</span>2026年8月19日', '<span style="color:#828282;">更新内容：</span>将「房屋切换弹窗」改为「小区切换弹窗」，弹窗标题由「我的房屋」改为「选择小区」；列表项简化为仅显示小区名称，去掉标签（业主/家属/租户）和详细地址'] }
-                    ]
-                },
-                statusList: [
-                    { block: '房屋账单卡片', state: '有待缴账单', trigger: '存在未缴账单', ui: '显示金额 + 「缴费」按钮 + 「详细账单」链接' },
-                    { block: '房屋账单卡片', state: '无待缴账单', trigger: '全部账单已缴清', ui: '金额￥0.00，无缴费按钮' },
-                    { block: '小区切换弹窗', state: '默认（隐藏）', trigger: '页面加载', ui: '弹窗隐藏，仅显示当前社区' },
-                    { block: '小区切换弹窗', state: '展开', trigger: '点击社区名称', ui: '底部弹窗展示所有小区（仅名称），选中项带对勾' }
-                ]
-            },
-            'profile-payment': {
-                title: '确认支付',
-                mainNav: 'profile',
-                render: 'profilePayment',
-                interactionNotes: [
-                    { id: 1, title: '账单信息', type: 'state', target: '[data-block="bill-info"]', content: '展示应付金额、缴费房屋、账单月份、收款单位、可用优惠等账单详情\n应付金额固定为￥167.45' },
-                    { id: 2, title: '回馈金', type: 'interaction', target: '[data-block="rebate-row"]', content: '后台「开启回馈金功能」时显示回馈金条目（金币图标 + 名称 + 问号 + 抵扣金额 + 开关）\n点击问号 → 弹出「回馈金说明」底部弹窗\n点击开关 → 切换使用/不使用，实付金额实时更新\n回馈金余额为零：条目仍显示，右侧文案变为「暂无回馈金」，无开关\n缴费类型为回馈金不可抵扣项（如计量项、公摊项）：条目仍显示，右侧文案变为「该项不支持回馈金抵扣」，无开关，实付=应付' },
-                    { id: 3, title: '回馈金开关', type: 'interaction', target: '[data-block="rebate-toggle"]', content: '当回馈金有余额可抵扣时，默认开启回馈金按钮\n开关开启：显示「已抵扣￥8.37」，实付金额 = ￥159.08\n开关关闭：显示「不使用」，实付金额 = ￥167.45\n点击开关 → 切换使用/不使用，实付金额实时更新\n\n【抵扣金额计算规则】\n• 计算公式：抵扣金额 = 订单金额 × 抵扣比例（默认 5%，可在运营后台配置）\n• 计算基数：以可用优惠抵扣后的金额为基数（若无可用优惠，则以订单金额为基数），详见需求文档「实付金额计算规则」\n• 金额上限：实际抵扣金额 = MIN（计算抵扣金额, 回馈金可用余额），不超过当前可用余额，亦不超过订单金额\n• 精度规则：抵扣金额四舍五入保留两位小数（精确到分）\n• 实付金额：实付金额 = 订单金额 - 实际抵扣金额，结果不低于 ￥0.00\n• 边界场景：订单金额为 0、回馈金余额为 0 或抵扣比例为 0 时，不参与抵扣\n• 计算示例：167.45 × 5% = 8.3725 → 四舍五入 → 抵扣 ￥8.37；实付 = 167.45 - 8.37 = ￥159.08\n• 余额不足场景：若回馈金余额仅 ￥5.00，则实际抵扣 ￥5.00，实付 = 167.45 - 5.00 = ￥162.45' },
-                    { id: 4, title: '回馈金说明弹窗', type: 'interaction', target: '[data-block="rebate-popup"]', content: '点击问号图标弹出底部弹窗\n标题：「什么是回馈金？」\n正文：「在徕芙会员超市消费即可获得回馈金，消费越多回馈越多。下次缴物业费（基础项）可直接抵扣现金，1回馈金=1元。有关抵扣问题，详情请咨询物业服务中心。」\n点击关闭按钮或遮罩 → 关闭弹窗' },
-                    { id: 5, title: '支付方式', type: 'state', target: '[data-block="pay-method"]', content: '默认选中微信支付' },
-                    { id: 6, title: '底部支付栏', type: 'state', target: '[data-block="pay-bar"]', content: '开启回馈金功能：左侧「实付金额」+ 金额 + 右侧「确认支付」按钮\n回馈金余额为零：左侧「实付金额」+ ￥167.45 + 右侧「确认支付」按钮（不抵扣）\n回馈金不支持抵扣项：左侧「实付金额」+ ￥167.45 + 右侧「确认支付」按钮（不抵扣）\n关闭回馈金功能：左侧「实付金额」+ ￥167.45 + 右侧「确认支付」按钮（不抵扣）' }
-                ],
-                requirementDoc: {
-                    title: '物业缴费 · 回馈金抵扣 · 产品需求文档',
-                    meta: 'v1.0 · 业主端小程序 · 2026-08',
-                    sections: [
-                        { title: '1. 功能概述', paragraphs: ['物业缴费页面支持使用「回馈金」抵扣物业费。回馈金在会员超市消费时获得，下次缴费可直接抵扣现金（1回馈金=1元）。', '后台可控制是否启用「回馈金抵扣」功能；可用时用户端展示「回馈金」条目和开关；回馈金余额为零时条目仍显示但右侧为「暂无回馈金」且无开关；关闭功能时整个条目隐藏。', '回馈金计算方式：回馈金 = 订单金额 × 5%，5% 为默认百分比，该百分比可在运营后台做配置。'] },
-                        { title: '2. 页面结构', table: { headers: ['模块', '包含内容'], rows: [
-                            ['账单信息区', '应付金额、缴费房屋、账单月份、收款单位、可用优惠'],
-                            ['回馈金', '金币图标+名称+问号+抵扣状态+开关（后台可用时显示）；余额为零时右侧为「暂无回馈金」无开关；关闭时隐藏'],
-                            ['支付方式', '微信支付（默认选中）'],
-                            ['底部支付栏', '实付金额（实时计算）+ 确认支付按钮']
-                        ]}},
-                        { title: '3. 业务规则', table: { headers: ['场景', '后台配置', '用户开关', '实付金额', '页面表现'], rows: [
-                            ['可用-使用抵扣', '开启回馈金功能', '开', '￥159.08', '显示「已抵扣￥8.37」'],
-                            ['可用-不使用', '开启回馈金功能', '关', '￥167.45', '显示「不使用」'],
-                            ['余额为零', '开启回馈金功能（余额0）', '-', '￥167.45', '条目显示，右侧「暂无回馈金」，无开关'],
-                            ['不支持抵扣', '开启回馈金功能（计量项/公摊项）', '-', '￥167.45', '条目显示，右侧「该项不支持回馈金抵扣」，无开关'],
-                            ['空状态', '关闭回馈金功能', '-', '￥167.45', '隐藏「回馈金」条目，左侧实付金额 + 右侧「确认支付」按钮']
-                        ]}},
-                        { title: '4. 实付金额计算规则（可用优惠 + 回馈金）', paragraphs: ['当订单同时存在「可用优惠」与「回馈金余额可抵扣」时，按以下顺序抵扣：', '<b>抵扣顺序：先抵扣可用优惠 → 再抵扣回馈金</b>', '<b>步骤1</b> 优惠后金额 = 订单金额 − 可用优惠金额', '<b>步骤2</b> 回馈金计算抵扣金额 = 优惠后金额 × 抵扣比例（默认 5%，可在运营后台配置）', '<b>步骤3</b> 实际抵扣金额 = MIN（回馈金计算抵扣金额, 回馈金可用余额），不超过优惠后金额', '<b>步骤4</b> 实付金额 = 优惠后金额 − 实际抵扣金额，结果不低于 ￥0.00', '', '<b>计算示例：</b>订单金额 ￥167.45，可用优惠 ￥10.00，回馈金余额 ￥100.00，抵扣比例 5%', '• 优惠后金额 = 167.45 − 10.00 = ￥157.45', '• 回馈金抵扣金额 = 157.45 × 5% = 7.8725 → 四舍五入 → ￥7.87', '• 实付金额 = 157.45 − 7.87 = ￥149.58', '', '<b>边界场景：</b>', '• 可用优惠 ≥ 订单金额时，回馈金不参与抵扣，实付金额 = ￥0.00', '• 可用优惠为 0 时，回馈金以订单金额为基数计算（即与无优惠场景一致）', '• 回馈金余额不足时，按余额抵扣；余额为 0 时不参与抵扣', '• 用户关闭回馈金开关时，仅抵扣可用优惠，实付金额 = 订单金额 − 可用优惠金额', '• 抵扣比例配置为 0 时，回馈金不参与抵扣', '• 精度规则：所有金额四舍五入保留两位小数（精确到分）'] },
-                        { title: '5. 回馈金说明', paragraphs: ['点击回馈金条目的问号图标，弹出底部说明弹窗：', '标题：「什么是回馈金？」', '正文：「在徕芙会员超市消费即可获得回馈金，消费越多回馈越多。下次缴物业费（基础项）可直接抵扣现金，1回馈金=1元。有关抵扣问题，详情请咨询物业服务中心。」', '回馈金计算方式：回馈金 = 订单金额 × 5%，5% 为默认百分比，该百分比可在运营后台做配置。'] },
-                        { title: '6. 更新记录', paragraphs: ['<span style="color:#828282;">更新时间：</span>2026年8月11日', '<span style="color:#828282;">更新内容：</span>新增「可用优惠 + 回馈金」同时抵扣时的实付金额计算规则', '<span style="color:#828282;">更新时间：</span>2026年8月19日', '<span style="color:#828282;">更新内容：</span>1. 更新回馈金说明弹窗正文文案为：在徕芙会员超市消费即可获得回馈金，消费越多回馈越多。下次缴物业费（基础项）可直接抵扣现金，1回馈金=1元。有关抵扣问题，详情请咨询物业服务中心。2. 新增「回馈金不支持抵扣」状态：缴费类型为回馈金不可抵扣项（如计量项、公摊项）时，回馈金条目右侧文案显示为「该项不支持回馈金抵扣」，无开关，实付金额=应付金额（不抵扣）'] }
-                    ]
-                },
-                statusList: [
-                    { block: '回馈金', state: '可用-使用中', trigger: '后台可用 + 用户开关打开', ui: '显示「已抵扣￥8.37」+ 开关，实付￥159.08' },
-                    { block: '回馈金', state: '可用-不使用', trigger: '后台可用 + 用户开关关闭', ui: '显示「不使用」+ 开关，实付￥167.45' },
-                    { block: '回馈金', state: '余额为零', trigger: '后台开启但回馈金余额为0', ui: '条目显示，右侧「暂无回馈金」无开关，实付￥167.45' },
-                    { block: '回馈金', state: '不支持抵扣', trigger: '缴费类型为回馈金不可抵扣项（计量项/公摊项）', ui: '条目显示，右侧「该项不支持回馈金抵扣」无开关，实付￥167.45' },
-                    { block: '回馈金', state: '空状态', trigger: '后台空状态', ui: '整个条目隐藏，左侧实付金额 + 右侧「确认支付」按钮，实付￥167.45' },
-                    { block: '说明弹窗', state: '显示', trigger: '点击问号图标', ui: '底部弹出说明弹窗' }
-                ]
-            },
-            'property-bill': {
-                title: '房屋账单',
-                mainNav: 'profile',
-                render: 'propertyBill',
-                interactionNotes: [
-                    { id: 1, title: '账单标题', type: 'state', target: '.pb-title', content: '展示房屋名称（金领国际 1-1-1001）' },
-                    { id: 2, title: '月份账单列表', type: 'state', target: '[data-block="month-list"]', content: '按月展示账单：待缴月份（2026年10月~12月）默认勾选，已缴月份（2026年05月~09月）不可选，每行显示月份、金额、详情箭头' },
-                    { id: 3, title: '勾选月份', type: 'interaction', target: '.pb-item[data-status="unpaid"] [data-block="checkbox"]', content: '点击待缴月份的复选框 → 切换勾选状态，底部合计金额实时更新' },
-                    { id: 4, title: '全选', type: 'interaction', target: '[data-block="select-all"]', content: '点击底部「全选」→ 一键勾选/取消所有待缴月份' },
-                    { id: 5, title: '查看月详情', type: 'interaction', target: '.pb-item[data-action="go-month-detail"]', content: '点击整个月份行（除复选框外）→ 跳转到单月账单详情页' },
-                    { id: 6, title: '去缴费', type: 'interaction', target: '[data-block="pay-bar"]', content: '点击「去缴费」按钮 → 跳转到物业缴费详情页（合计金额为所选月份总和）' }
-                ],
-                requirementDoc: {
-                    title: '房屋账单（详细账单）· 产品需求文档',
-                    meta: 'v1.0 · 业主端小程序 · 2026-08',
-                    sections: [
-                        { title: '1. 页面入口', paragraphs: ['从「物业缴费列表页」→ 点击房屋卡片「详细账单」链接进入'] },
-                        { title: '2. 页面结构', paragraphs: ['账单标题：房屋名称（金领国际 1-1-1001）', '月份账单列表：按月展示，待缴月份可勾选，已缴月份不可选', '底部栏：全选 + 合计金额 + 去缴费按钮'] },
-                        { title: '3. 月份勾选', paragraphs: ['待缴月份（10月~12月）默认全部勾选，可手动取消', '已缴月份（05月~09月）不可选', '勾选状态变化时，底部合计金额实时更新'] },
-                        { title: '4. 全选', paragraphs: ['点击「全选」可一键勾选或取消所有待缴月份'] },
-                        { title: '5. 查看月详情', paragraphs: ['点击月份右侧箭头 → 跳转到单月账单详情页，查看该月费用明细'] },
-                        { title: '6. 去缴费', paragraphs: ['点击「去缴费」→ 跳转到物业缴费详情页', '缴费金额为当前勾选月份的合计'] }
-                    ]
-                },
-                statusList: [
-                    { block: '月份账单列表', state: '待缴', trigger: '页面加载', ui: '10月~12月默认勾选，05月~09月不可选' },
-                    { block: '合计金额', state: '默认', trigger: '勾选变化', ui: '实时更新为所选月份金额总和' }
-                ]
-            },
-            'bill-month-detail': {
-                title: '账单明细',
-                mainNav: 'profile',
-                render: 'billMonthDetail',
-                interactionNotes: [
-                    { id: 1, title: '账单标题', type: 'state', target: '.bmd-title', content: '展示月份（12月账单）、日期范围（2026/12/01 - 2026/12/31）' },
-                    { id: 2, title: '费用明细列表', type: 'state', target: '[data-block="fee-list"]', content: '展示当月4项费用明细：物业管理费、公摊电费、公摊水费、卫生费' },
-                    { id: 3, title: '费用单项详情', type: 'interaction', target: '[data-action="fee-detail"]', content: '点击任意费用项 → 弹出底部费用单项详情弹窗' }
-                ],
-                requirementDoc: {
-                    title: '单月账单详情 · 产品需求文档',
-                    meta: 'v1.0 · 业主端小程序 · 2026-08',
-                    sections: [
-                        { title: '1. 页面入口', paragraphs: ['从「房屋账单」→ 点击账单期间链接进入'] },
-                        { title: '2. 页面结构', paragraphs: ['标题：月份 + 日期范围', '费用明细列表：当月各项费用名称及金额', '底部栏：本期应缴金额'] },
-                        { title: '3. 费用单项详情', paragraphs: ['点击任意费用项 → 弹出底部弹窗展示计算明细'] }
-                    ]
-                },
-                statusList: [
-                    { block: '费用明细列表', state: '默认', trigger: '页面加载', ui: '展示当月4项费用' },
-                    { block: '费用单项详情弹窗', state: '显示', trigger: '点击费用项', ui: '底部弹出计算明细' }
-                ]
-            },
-            'payment-records': {
-                title: '缴费记录',
-                mainNav: 'profile',
-                render: 'paymentRecords',
-                interactionNotes: [
-                    { id: 1, title: '月份分组', type: 'state', target: '.prec-month-header', content: '按缴费月份分组展示记录（2026年12月、9月、6月），月份文本 + 下拉箭头图标' },
-                    { id: 2, title: '缴费记录卡片', type: 'state', target: '.prec-card', content: '展示房屋名称、账单月份、缴费时间、缴费金额' },
-                    { id: 3, title: '查看账单详情', type: 'interaction', target: '[data-action="go-record-detail"]', content: '点击缴费记录卡片 → 跳转到缴费记录-账单详情页' }
-                ],
-                requirementDoc: {
-                    title: '缴费记录 · 产品需求文档',
-                    meta: 'v1.0 · 业主端小程序 · 2026-08',
-                    sections: [
-                        { title: '1. 页面入口', paragraphs: ['从「物业缴费列表页」→ 点击右上角「缴费记录」按钮进入'] },
-                        { title: '2. 页面结构', paragraphs: ['按缴费月份分组展示历史缴费记录', '月份标题 + 卡片容器', '每条卡片：房屋名称 + 账单月份 + 缴费时间 + 缴费金额', '同月份多卡片间以分割线分隔'] },
-                        { title: '3. 查看详情', paragraphs: ['点击缴费记录卡片 → 跳转到账单详情页查看缴费明细'] },
-                        { title: '4. 更新记录', paragraphs: ['<span style="color:#828282;">更新时间：</span>2026年8月10日', '<span style="color:#828282;">更新内容：</span>按设计稿重构卡片结构，新增缴费时间字段'] }
-                    ]
-                },
-                statusList: [
-                    { block: '缴费记录', state: '默认', trigger: '页面加载', ui: '所有月份分组展示卡片列表' }
-                ]
-            },
-            'record-bill-detail': {
-                title: '缴费详情',
-                mainNav: 'profile',
-                render: 'recordBillDetail',
-                interactionNotes: [
-                    { id: 1, title: '实付金额', type: 'state', target: '.rbd-amount-block', content: '展示实付金额（￥159.08，已含回馈金抵扣）' },
-                    { id: 2, title: '账单信息', type: 'state', target: '.rbd-list', content: '展示订单号、缴费房屋、账单类型、账单月份、订单总金额、回馈金抵扣、实付金额、支付方式、支付时间、收款单位' },
-                    { id: 3, title: '账单月份', type: 'interaction', target: '[data-action="go-month-detail"]', content: '点击「账单月份」行 → 跳转到账单月份明细页查看按月拆分' }
-                ],
-                requirementDoc: {
-                    title: '缴费记录-账单详情 · 产品需求文档',
-                    meta: 'v1.0 · 业主端小程序 · 2026-08',
-                    sections: [
-                        { title: '1. 页面入口', paragraphs: ['从「缴费记录」→ 点击缴费记录卡片进入'] },
-                        { title: '2. 页面结构', paragraphs: ['卡片：顶部实付金额', '信息列表：订单号、缴费房屋、账单类型、账单月份（可点击）、订单总金额、回馈金抵扣、实付金额、支付方式、支付时间、收款单位'] },
-                        { title: '3. 月份明细', paragraphs: ['点击「账单月份」行 → 跳转到月份明细页查看按月拆分的费用'] },
-                        { title: '4. 更新记录', paragraphs: ['<span style="color:#828282;">更新时间：</span>2026年8月7日', '<span style="color:#828282;">更新内容：</span>Q3迭代新增缴费记录账单详情页'] }
-                    ]
-                },
-                statusList: [
-                    { block: '账单详情', state: '默认', trigger: '页面加载', ui: '展示实付金额 + 账单信息列表' }
-                ]
-            },
-            'record-month-detail': {
-                title: '账单明细',
-                mainNav: 'profile',
-                render: 'recordMonthDetail',
-                interactionNotes: [
-                    { id: 1, title: '标题', type: 'state', target: '.rmd-title', content: '展示「账单明细」+ 账单期间（2026年10月 ~ 2026年12月）' },
-                    { id: 2, title: '月份明细', type: 'state', target: '.rmd-section', content: '按月展示费用明细，每月显示月份、小计金额、各项费用明细' }
-                ],
-                requirementDoc: {
-                    title: '缴费记录-账单月份明细 · 产品需求文档',
-                    meta: 'v1.0 · 业主端小程序 · 2026-08',
-                    sections: [
-                        { title: '1. 页面入口', paragraphs: ['从「缴费记录-账单详情」→ 点击「账单月份明细」进入'] },
-                        { title: '2. 页面结构', paragraphs: ['标题：账单明细 + 账单期间', '按月分组展示费用明细，每月：月份 + 小计金额 + 各项费用'] },
-                        { title: '3. 更新记录', paragraphs: ['<span style="color:#828282;">更新时间：</span>2026年8月7日', '<span style="color:#828282;">更新内容：</span>Q3迭代新增账单月份明细页'] }
-                    ]
-                },
-                statusList: [
-                    { block: '月份明细', state: '默认', trigger: '页面加载', ui: '按月展示费用明细' }
-                ]
-            }
         };
         // ====== 回馈金页面共享渲染函数 ======
         const rebateAllCards = [
@@ -22822,7 +22234,7 @@
                 </div>
             `;
             const itemHTML = (item) => `
-                <div class="pr-card-item${item.title === '抵扣物业费' ? '" data-action="go-payment-detail' : ''}" data-type="${item.type}">
+                <div class="pr-card-item" data-type="${item.type}">
                     <div class="pr-card-item-left">
                         <div class="pr-card-item-info">
                             <div class="pr-card-item-title">${item.title}</div>
@@ -22913,7 +22325,7 @@
                 items: typeFilter ? c.items.filter(i => i.type === typeFilter && (filter !== 'earned' || !i.tag)) : c.items
             })).filter(c => c.items.length > 0);
             const itemHTML = (item) => `
-                <div class="pr-card-item${item.title === '抵扣物业费' ? '" data-action="go-payment-detail' : ''}" data-type="${item.type}">
+                <div class="pr-card-item" data-type="${item.type}">
                     <div class="pr-card-item-left">
                         <div class="pr-card-item-info">
                             <div class="pr-card-item-title">${item.title}</div>
@@ -22973,13 +22385,6 @@
                                 });
                             });
                         }
-                    });
-                });
-                // 重新绑定抵扣物业费条目点击
-                document.querySelectorAll('#mobile-content [data-action="go-payment-detail"]').forEach(el => {
-                    el.style.cursor = 'pointer';
-                    el.addEventListener('click', () => {
-                        switchPage('record-bill-detail');
                     });
                 });
             }
@@ -25295,9 +24700,6 @@
 
             return '<div class="cat-page">' +
                 '<div class="cat-head">' +
-                    '<div class="cat-back" data-cat-back="1">' +
-                        '<svg width="9" height="16" viewBox="0 0 9 16" fill="none"><path d="M8 1L1 8l7 7" stroke="#1D1D1D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-                    '</div>' +
                     '<div class="cat-search">' +
                         '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5.2" stroke="#828282" stroke-width="1.4"/><path d="M11 11l3.2 3.2" stroke="#828282" stroke-width="1.4" stroke-linecap="round"/></svg>' +
                         '<input type="text" placeholder="输入关键字搜索" value="' + (st.keyword || '').replace(/"/g, '&quot;') + '">' +
@@ -25398,7 +24800,6 @@
             };
 
             // 返回
-            root.querySelector('[data-cat-back]').addEventListener('click', () => switchPage('shop-home'));
 
             // 一级分类切换
             root.querySelectorAll('[data-cat-primary]').forEach(el => {
@@ -26099,7 +25500,6 @@
                 return `
                     <div class="cart-page">
                         <div class="cart-nav">
-                            <span class="cart-nav-back" data-action="back">‹</span>
                             <span class="cart-nav-title">购物车</span>
                             <span class="cart-nav-manage" data-action="cart-manage">管理商品</span>
                         </div>
@@ -27139,20 +26539,6 @@
             },
             profileHome: function() {
                 const arrow = '<img src="figma-images/icon-arrow-right.svg" alt="">';
-                // 物业服务入口（5+4，Figma 真实图标）
-                const serviceIcons = [
-                    { icon: 'icon-home', label: '我的房屋' },
-                    { icon: 'icon-money', label: '物业缴费', action: 'go-payment-list' },
-                    { icon: 'icon-parking', label: '我的车位' },
-                    { icon: 'icon-repair', label: '物业报修' },
-                    { icon: 'icon-deposit', label: '我的押金' }
-                ];
-                const serviceIcons2 = [
-                    { icon: 'icon-user-follow', label: '住户审核' },
-                    { icon: 'icon-idcard', label: '实名认证' },
-                    { icon: 'icon-mail', label: '反馈建议' },
-                    { icon: 'icon-sos', label: '邻里互助', iconClass: 'ph-grid-icon--sos' }
-                ];
                 const orderIcons = [
                     { icon: 'icon-order-pay', label: '待付款', badge: 4 },
                     { icon: 'icon-order-ship', label: '待发货', badge: 0 },
@@ -27273,13 +26659,6 @@
                                     <div class="ph-card-more">全部订单 ${arrow}</div>
                                 </div>
                                 <div class="ph-grid-row">${orderIcons.map(gridItem).join('')}</div>
-                            </div>
-                            <div class="ph-card" data-block="services">
-                                <div class="ph-card-title-row">
-                                    <div class="ph-card-title">物业服务</div>
-                                </div>
-                                <div class="ph-grid-row">${serviceIcons.map(gridItem).join('')}</div>
-                                <div class="ph-grid-row">${serviceIcons2.map(gridItem).join('')}</div>
                             </div>
                             <div style="height: 16px;"></div>
                         </div>
@@ -27659,374 +27038,6 @@
                 </div>
             `;
             },
-            profilePaymentList: function() {
-                const houses = [
-                    { name: '金领国际', selected: true },
-                    { name: '碧海蓝天', selected: false },
-                    { name: '万科城市花园', selected: false },
-                    { name: '凤凰华庭', selected: false }
-                ];
-                const properties = [
-                    { name: '金领国际 1-1-1001', billPeriod: '代缴账单: 2026年10月~2026年12月', amount: 167.45, hasBill: true },
-                    { name: '金领国际 1-1-1002', billPeriod: '待缴账单：无', amount: 0, hasBill: false }
-                ];
-                const cardHTML = (p) => `
-                    <div class="pml-card" data-block="property-card">
-                        <div class="pml-card-title">${p.name}</div>
-                        <div class="pml-card-subtitle${p.hasBill ? '' : ' no-bill'}">${p.billPeriod}</div>
-                        ${p.hasBill ? `<div class="pml-card-detail-link" data-block="detail-link"><span class="pml-card-detail-text">详细账单</span><img src="figma-images/icon-arrow-right-s-16.svg" alt=""></div>` : ''}
-                        <div class="pml-card-amount-block">
-                            <span class="pml-card-amount">￥${p.amount.toFixed(2)}</span>
-                            <span class="pml-card-amount-label">全部待缴</span>
-                        </div>
-                        ${p.hasBill ? `<button class="pml-card-pay-btn" data-action="pay">缴费</button>` : ''}
-                    </div>
-                `;
-                const houseItemHTML = (h, idx) => `
-                    <div class="pml-house-item ${h.selected ? 'selected' : ''}" data-house-idx="${idx}">
-                        <span class="pml-house-name">${h.name}</span>
-                        <img class="pml-house-check" src="figma-images/icon-check-line.svg" alt="">
-                    </div>
-                `;
-                return `
-                    <div class="pml-page">
-                        <div class="pml-sub-nav" data-block="sub-nav">
-                            <div class="pml-community-picker" data-action="open-house-switch">
-                                <span class="pml-community-name" data-block="community-name">金领国际</span>
-                                <img src="figma-images/icon-arrow-drop-down-24.svg" alt="" class="pml-dropdown-icon">
-                            </div>
-                            <button class="pml-records-btn">缴费记录</button>
-                        </div>
-                        <div data-block="card-list">
-                            ${properties.map(cardHTML).join('')}
-                        </div>
-                        <div class="pml-house-mask" data-block="house-mask">
-                            <div class="pml-house-sheet">
-                                <div class="pml-house-header">
-                                    <span class="pml-house-title">选择小区</span>
-                                    <img class="pml-house-close" src="figma-images/icon-close-fill.svg" alt="" data-action="close-house-switch">
-                                </div>
-                                <div class="pml-house-list">
-                                    ${houses.map((h, idx) => idx < houses.length - 1 ? houseItemHTML(h, idx) + '<div class="pml-house-divider"></div>' : houseItemHTML(h, idx)).join('')}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            },
-            profilePayment: function() {
-                const totalAmount = 167.45;
-                const rebateAmount = 8.37;
-                return `
-                    <div class="pm-page" id="pm-page">
-                        <div class="pm-scroll-area">
-                            <div class="pm-bill-card" data-block="bill-info">
-                                <div class="pm-amount-row">
-                                    <span class="pm-amount-label">应付金额</span>
-                                    <span class="pm-amount-value" id="pm-total-amount">￥${totalAmount.toFixed(2)}</span>
-                                </div>
-                                <div class="pm-list">
-                                    <div class="pm-list-item">
-                                        <span class="pm-list-label">缴费房屋</span>
-                                        <span class="pm-list-value">金领国际1-1-1001</span>
-                                    </div>
-                                    <div class="pm-list-item">
-                                        <span class="pm-list-label">账单月份</span>
-                                        <span class="pm-list-value">2026年10月 ~ 2026年12月</span>
-                                    </div>
-                                    <div class="pm-list-item">
-                                        <span class="pm-list-label">收款单位</span>
-                                        <span class="pm-list-value">物业有限公司</span>
-                                    </div>
-                                    <div class="pm-list-item">
-                                        <span class="pm-list-label">可用优惠</span>
-                                        <span class="pm-list-value is-gray">暂无可用优惠</span>
-                                    </div>
-                                    <div class="pm-rebate-row" id="pm-rebate-row" data-block="rebate-row">
-                                        <div class="pm-rebate-left">
-                                            <img src="figma-images/icon-copper-coin-fill.svg" alt="">
-                                            <span class="pm-rebate-name">回馈金</span>
-                                            <img class="pm-rebate-help" id="pm-help-btn" data-block="rebate-help" src="figma-images/icon-question-line.svg" alt="">
-                                        </div>
-                                        <div class="pm-rebate-right">
-                                            <span class="pm-rebate-status on" id="pm-rebate-status">
-                                                已抵扣<span class="pm-rebate-amount">￥${rebateAmount.toFixed(2)}</span>
-                                            </span>
-                                            <span class="pm-rebate-empty" id="pm-rebate-empty">暂无回馈金</span>
-                                            <div class="pm-toggle on" id="pm-toggle" data-block="rebate-toggle">
-                                                <div class="pm-toggle-knob"></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pm-pay-method" data-block="pay-method">
-                                <div class="pm-pay-method-title">选择支付方式</div>
-                                <div class="pm-pay-option">
-                                    <div class="pm-pay-icon"><i class="fa fa-wechat"></i></div>
-                                    <span class="pm-pay-name">微信支付</span>
-                                    <div class="pm-radio selected"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="pm-pay-bar" id="pm-pay-bar" data-block="pay-bar">
-                            <div class="pm-pay-bar-amount">
-                                <span class="pm-pay-bar-label">实付金额</span>
-                                <span class="pm-pay-bar-value" id="pm-pay-amount">￥${(totalAmount - rebateAmount).toFixed(2)}</span>
-                            </div>
-                            <button class="pm-pay-btn">确认支付</button>
-                        </div>
-                        <div class="pm-popup-overlay" id="pm-popup-overlay" data-block="rebate-popup"></div>
-                        <div class="pm-popup" id="pm-popup">
-                            <div class="pm-popup-header">
-                                <span class="pm-popup-title">回馈金说明</span>
-                                <img class="pm-popup-close" id="pm-popup-close" src="figma-images/icon-close-fill.svg" alt="">
-                            </div>
-                            <div class="pm-popup-body">
-                                <p style="padding-top:0;">什么是回馈金？</p>
-                                <p>在徕芙会员超市消费即可获得回馈金，消费越多回馈越多。下次缴物业费（基础项）可直接抵扣现金，1回馈金=1元。有关抵扣问题，详情请咨询物业服务中心。</p>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            },
-            // 房屋账单（详细账单）
-            propertyBill: function() {
-                // 月份账单列表：unpaid 为待缴（可选），paid 为已缴（不可选）
-                const months = [
-                    { month: '2026年12月', amount: 56.15, status: 'unpaid', selected: true },
-                    { month: '2026年11月', amount: 55.82, status: 'unpaid', selected: true },
-                    { month: '2026年10月', amount: 55.48, status: 'unpaid', selected: true },
-                    { month: '2026年09月', amount: 168.30, status: 'paid' },
-                    { month: '2026年08月', amount: 172.50, status: 'paid' },
-                    { month: '2026年07月', amount: 165.80, status: 'paid' },
-                    { month: '2026年06月', amount: 170.20, status: 'paid' },
-                    { month: '2026年05月', amount: 163.90, status: 'paid' }
-                ];
-                const itemHTML = (item) => {
-                    const checkbox = item.status === 'paid'
-                        ? '<img src="figma-images/icon-checkbox-disabled.svg" alt="">'
-                        : `<img src="figma-images/icon-checkbox-${item.selected ? 'checked' : 'blank'}.svg" alt="">`;
-                    const selectable = item.status === 'unpaid' ? 'pb-item-selectable' : '';
-                    return `
-                        <div class="pb-item ${selectable}" data-month="${item.month}" data-amount="${item.amount}" data-status="${item.status}" data-selected="${item.selected}" data-action="go-month-detail">
-                            <div class="pb-checkbox" data-block="checkbox">${checkbox}</div>
-                            <span class="pb-item-name">${item.month}</span>
-                            <div class="pb-item-right">
-                                <span class="pb-item-amount">￥${item.amount.toFixed(2)}</span>
-                                <img class="pb-item-arrow" src="figma-images/icon-arrow-right-s-line.svg" alt="">
-                            </div>
-                        </div>
-                    `;
-                };
-                return `
-                    <div class="pb-page">
-                        <div class="pb-scroll">
-                            <div class="pb-title">
-                                <div class="pb-title-name">金领国际 1-1-1001</div>
-                            </div>
-                            <div class="pb-list" data-block="month-list">
-                                ${months.map(itemHTML).join('')}
-                            </div>
-                        </div>
-                        <div class="pb-bottom" data-block="pay-bar">
-                            <div class="pb-bottom-left" data-block="select-all">
-                                <div class="pb-checkbox"><img src="figma-images/icon-checkbox-checked.svg" alt=""></div>
-                                <span class="pb-bottom-left-label">全选</span>
-                            </div>
-                            <div class="pb-bottom-right">
-                                <div class="pb-bottom-total">
-                                    <span class="pb-bottom-total-label">合计:</span>
-                                    <span class="pb-bottom-total-value" id="pb-total">￥167.45</span>
-                                </div>
-                                <button class="pb-btn" data-action="pay">去缴费</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            },
-            // 单月账单详情
-            billMonthDetail: function() {
-                const feeItems = [
-                    { name: '物业管理费', amount: 35.00, detail: { area: '120.07', price: '￥3.5', discount: '￥0', total: '￥35.00' } },
-                    { name: '公摊电费', amount: 8.50 },
-                    { name: '公摊水费', amount: 7.65 },
-                    { name: '卫生费', amount: 5.00 }
-                ];
-                const total = feeItems.reduce((s, i) => s + i.amount, 0);
-                const fmt = (n) => Number.isInteger(n) ? n : n.toFixed(2);
-                const itemHTML = (item) => `
-                    <div class="bmd-item" data-action="fee-detail" data-fee="${item.name}">
-                        <span class="bmd-item-name">${item.name}<img src="figma-images/icon-arrow-drop-down-24.svg" alt=""></span>
-                        <span class="bmd-item-amount">￥${fmt(item.amount)}</span>
-                    </div>
-                `;
-                return `
-                    <div class="bmd-page">
-                        <div class="bmd-scroll">
-                            <div class="bmd-title">
-                                <div class="bmd-title-month">12月账单</div>
-                                <div class="bmd-title-date">2026/12/01 - 2026/12/31</div>
-                            </div>
-                            <div class="bmd-list" data-block="fee-list">
-                                ${feeItems.map(itemHTML).join('')}
-                            </div>
-                        </div>
-                        <div class="pb-bottom" data-block="pay-bar">
-                            <div class="pb-bottom-text">
-                                <span class="pb-bottom-label">合计</span>
-                                <span class="pb-bottom-value">￥${fmt(total)}</span>
-                            </div>
-                        </div>
-                        ${feeItemPopupHTML()}
-                    </div>
-                `;
-            },
-            // 缴费记录
-            paymentRecords: function() {
-                const groups = [
-                    { month: '2026年12月', records: [
-                        { name: '金领国际1-1-1001', billMonths: '账单月份: 2026年10月, 2026年11月, 2026年12月...', payTime: '缴费时间: 2026/12/04 15:24:11', amount: 159.08 },
-                        { name: '金领国际1-1-1002', billMonths: '账单月份: 2026年10月, 2026年11月, 2026年12月...', payTime: '缴费时间: 2026/12/04 15:24:11', amount: 159.08 }
-                    ]},
-                    { month: '2026年9月', records: [
-                        { name: '金领国际1-1-1001', billMonths: '账单月份: 2026年6月, 2026年7月, 2026年8月...', payTime: '缴费时间: 2026/09/03 10:15:22', amount: 167.45 }
-                    ]},
-                    { month: '2026年6月', records: [
-                        { name: '金领国际1-1-1001', billMonths: '账单月份: 2026年3月, 2026年4月, 2026年5月...', payTime: '缴费时间: 2026/06/02 14:30:08', amount: 167.45 }
-                    ]}
-                ];
-                const groupHTML = (g) => `
-                    <div class="prec-group">
-                        <div class="prec-month-header">
-                            <span class="prec-month-text">${g.month}</span>
-                            <img class="prec-month-arrow" src="figma-images/icon-arrow-drop-down-fill.svg" alt="">
-                        </div>
-                        <div class="prec-card-container">
-                            ${g.records.map((r, idx) => `
-                                ${idx > 0 ? '<div class="prec-divider"></div>' : ''}
-                                <div class="prec-card" data-action="go-record-detail">
-                                    <div class="prec-card-text">
-                                        <div class="prec-card-name-row">
-                                            <div class="prec-card-icon"><img src="figma-images/icon-home.svg" alt=""></div>
-                                            <span class="prec-card-name">${r.name}</span>
-                                        </div>
-                                        <div class="prec-card-info">
-                                            <div class="prec-card-period">${r.billMonths}</div>
-                                            <div class="prec-card-time">${r.payTime}</div>
-                                        </div>
-                                    </div>
-                                    <div class="prec-card-amount-wrap">
-                                        <span class="prec-card-amount">￥${r.amount.toFixed(2)}</span>
-                                        <img class="prec-card-arrow" src="figma-images/icon-arrow-right-s-line.svg" alt="">
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-                return `
-                    <div class="prec-page">
-                        ${groups.map(groupHTML).join('')}
-                        <div class="prec-home-indicator"></div>
-                    </div>
-                `;
-            },
-            // 缴费记录-账单详情
-            recordBillDetail: function() {
-                const paidAmount = 159.08;
-                // 信息列表项（label: Gray3 #828282 Medium / value: Gray1 #333 Regular）
-                const items = [
-                    { label: '订单号', value: 'TC12366667894' },
-                    { label: '缴费房屋', value: '金领国际1-1-1001' },
-                    { label: '账单类型', value: '物业费' },
-                    { label: '账单月份', value: '2026年10月，2026年11月，\n2026年12月...', link: true },
-                    { label: '订单总金额', value: '￥167.45' },
-                    { label: '回馈金抵扣', value: '￥8.37' },
-                    { label: '实付金额', value: '￥159.08' },
-                    { label: '支付方式', value: '微信支付' },
-                    { label: '支付时间', value: '2026/12/04 15:21:11' },
-                    { label: '收款单位', value: '物业有限公司' }
-                ];
-                const itemHTML = (item) => {
-                    if (item.link) {
-                        return `
-                            <div class="rbd-item rbd-item-link" data-action="go-month-detail">
-                                <span class="rbd-item-label">${item.label}</span>
-                                <div class="rbd-item-value-arrow">
-                                    <span class="rbd-item-value">${item.value}</span>
-                                    <img src="figma-images/icon-arrow-right-s-line.svg" alt="">
-                                </div>
-                            </div>
-                        `;
-                    }
-                    return `
-                        <div class="rbd-item">
-                            <span class="rbd-item-label">${item.label}</span>
-                            <span class="rbd-item-value">${item.value}</span>
-                        </div>
-                    `;
-                };
-                return `
-                    <div class="rbd-page">
-                        <div class="rbd-card">
-                            <div class="rbd-amount-block">
-                                <span class="rbd-amount-label">实付金额</span>
-                                <span class="rbd-amount-value">￥${paidAmount.toFixed(2)}</span>
-                            </div>
-                            <div class="rbd-list">
-                                ${items.map(itemHTML).join('')}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            },
-            // 缴费记录-账单月份明细
-            recordMonthDetail: function() {
-                const sections = [
-                    { month: '2026年10月', amount: 55.48, items: [
-                        { label: '物业管理费', value: '￥34.50' },
-                        { label: '公摊电费', value: '￥8.48' },
-                        { label: '公摊水费', value: '￥7.50' },
-                        { label: '卫生费', value: '￥5.00' }
-                    ]},
-                    { month: '2026年11月', amount: 55.82, items: [
-                        { label: '物业管理费', value: '￥35.00' },
-                        { label: '公摊电费', value: '￥8.50' },
-                        { label: '公摊水费', value: '￥7.32' },
-                        { label: '卫生费', value: '￥5.00' }
-                    ]},
-                    { month: '2026年12月', amount: 56.15, items: [
-                        { label: '物业管理费', value: '￥35.00' },
-                        { label: '公摊电费', value: '￥8.50' },
-                        { label: '公摊水费', value: '￥7.65' },
-                        { label: '卫生费', value: '￥5.00' }
-                    ]}
-                ];
-                const sectionHTML = (s) => `
-                    <div class="rmd-section">
-                        <div class="rmd-section-header">
-                            <span class="rmd-section-month">${s.month}</span>
-                            <span class="rmd-section-amount">￥${s.amount.toFixed(2)}</span>
-                        </div>
-                        ${s.items.map(i => `
-                            <div class="rmd-item">
-                                <span class="rmd-item-label">${i.label}</span>
-                                <span class="rmd-item-value">${i.value}</span>
-                            </div>
-                        `).join('')}
-                    </div>
-                `;
-                return `
-                    <div class="rmd-page">
-                        <div class="rmd-title">
-                            <div class="rmd-title-main">账单明细</div>
-                            <div class="rmd-title-period">2026年10月 ~ 2026年12月</div>
-                        </div>
-                        ${sections.map(sectionHTML).join('')}
-                    </div>
-                `;
-            }
         };
         // ====== 订单详情通用渲染函数（共享） ======
         function renderShopOrderDetail(type, status, opts) {
@@ -28215,31 +27226,6 @@
                     </div>
                 </div>
             `;
-        }
-        // 费用单项详情弹窗事件绑定（共享）
-        function bindFeePopupEvents() {
-            const overlay = document.querySelector('#mobile-content [data-block="fee-popup-overlay"]');
-            const sheet = document.querySelector('#mobile-content [data-block="fee-popup"]');
-            const closeBtn = document.querySelector('#mobile-content [data-action="close-fee-popup"]');
-            if (!sheet || !overlay) return;
-            function openFeePopup(feeName) {
-                const titleEl = document.getElementById('fid-title');
-                if (titleEl && feeName) titleEl.textContent = feeName;
-                sheet.classList.add('show');
-                overlay.classList.add('show');
-            }
-            function closeFeePopup() {
-                sheet.classList.remove('show');
-                overlay.classList.remove('show');
-            }
-            document.querySelectorAll('#mobile-content [data-action="fee-detail"]').forEach(item => {
-                item.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    openFeePopup(item.dataset.fee);
-                });
-            });
-            if (closeBtn) closeBtn.addEventListener('click', closeFeePopup);
-            overlay.addEventListener('click', closeFeePopup);
         }
         // ====== 再买一单商品弹窗 ======
         function showBuyAgainPopup() {
@@ -28753,8 +27739,6 @@
                     e.stopPropagation();
                     showToast('演示原型：管理商品功能暂未开放');
                 });
-                const backBtn = document.querySelector('#mobile-content .cart-nav-back');
-                if (backBtn) backBtn.addEventListener('click', (e) => { e.stopPropagation(); switchPage('profile-coupon-v2-scope'); });
                 // 金额明细弹窗：点击价格区切换显示/隐藏
                 const showDetailBtn = document.querySelector('#mobile-content [data-action="cart-show-detail"]');
                 if (showDetailBtn) showDetailBtn.addEventListener('click', (e) => {
@@ -30690,12 +29674,6 @@
                 // 根据 hash 中的状态初始化
                 const initState = getStateFromHash();
                 if (initState) applyProfileState(initState);
-                // 物业服务入口点击跳转
-                const paymentEntry = document.querySelector('#mobile-content [data-action="go-payment-list"]');
-                if (paymentEntry) {
-                    paymentEntry.style.cursor = 'pointer';
-                    paymentEntry.addEventListener('click', () => switchPage('profile-payment-list'));
-                }
                 // 回馈金入口点击跳转
                 document.querySelectorAll('#mobile-content [data-action="go-rebate"]').forEach(el => {
                     el.style.cursor = 'pointer';
@@ -31212,13 +30190,6 @@
                         alert('跳转回馈金规则说明页（待开发）');
                     });
                 }
-                // 抵扣物业费条目 → 跳转缴费详情页
-                document.querySelectorAll('#mobile-content [data-action="go-payment-detail"]').forEach(el => {
-                    el.style.cursor = 'pointer';
-                    el.addEventListener('click', () => {
-                        switchPage('record-bill-detail');
-                    });
-                });
                 // 日期选择器事件委托（滚轮选择、关闭、确认）
                 const dpOverlay = document.getElementById('dp-overlay');
                 if (dpOverlay && !dpOverlay.dataset.bound) {
@@ -31951,288 +30922,6 @@
                     });
                 });
             }
-            if (pageId === 'profile-payment-list') {
-                // 缴费按钮 → 跳转到物业缴费详情页
-                document.querySelectorAll('#mobile-content [data-action="pay"]').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        switchPage('profile-payment');
-                    });
-                });
-                // 详细账单 → 跳转到房屋账单页
-                document.querySelectorAll('#mobile-content [data-block="detail-link"]').forEach(link => {
-                    link.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        switchPage('property-bill');
-                    });
-                });
-                // 缴费记录 → 跳转到缴费记录页
-                const recordsBtn = document.querySelector('#mobile-content .pml-records-btn');
-                if (recordsBtn) {
-                    recordsBtn.addEventListener('click', () => switchPage('payment-records'));
-                }
-                // 社区名称 → 打开房屋切换弹窗
-                const houseMask = document.querySelector('#mobile-content .pml-house-mask');
-                const communityPicker = document.querySelector('#mobile-content [data-action="open-house-switch"]');
-                if (communityPicker && houseMask) {
-                    communityPicker.addEventListener('click', () => houseMask.classList.add('show'));
-                }
-                // 关闭按钮 / 遮罩点击 → 关闭弹窗
-                if (houseMask) {
-                    const closeBtn = document.querySelector('#mobile-content [data-action="close-house-switch"]');
-                    if (closeBtn) closeBtn.addEventListener('click', () => houseMask.classList.remove('show'));
-                    houseMask.addEventListener('click', (e) => {
-                        if (e.target === houseMask) houseMask.classList.remove('show');
-                    });
-                }
-                // 房屋项 → 切换选中并更新社区名称与卡片标题
-                document.querySelectorAll('#mobile-content .pml-house-item').forEach(item => {
-                    item.addEventListener('click', () => {
-                        document.querySelectorAll('#mobile-content .pml-house-item').forEach(i => i.classList.remove('selected'));
-                        item.classList.add('selected');
-                        const name = item.querySelector('.pml-house-name').textContent;
-                        // 更新顶部社区名称
-                        const nameEl = document.querySelector('#mobile-content [data-block="community-name"]');
-                        if (nameEl) nameEl.textContent = name;
-                        // 更新缴费卡片标题为选中社区名
-                        document.querySelectorAll('#mobile-content .pml-card-title').forEach((titleEl, idx) => {
-                            const suffix = idx === 0 ? ' 1-1-1001' : ' 1-1-1002';
-                            titleEl.textContent = name + suffix;
-                        });
-                        houseMask.classList.remove('show');
-                    });
-                });
-            }
-            if (pageId === 'property-bill') {
-                const scroll = document.querySelector('#mobile-content .pb-scroll');
-                if (scroll) scroll.scrollTop = 0;
-                // 更新合计与全选状态
-                const updateTotal = () => {
-                    const items = document.querySelectorAll('#mobile-content .pb-item[data-status="unpaid"]');
-                    let total = 0;
-                    let allSelected = true;
-                    items.forEach(it => {
-                        if (it.dataset.selected === 'true') {
-                            total += parseFloat(it.dataset.amount);
-                        } else {
-                            allSelected = false;
-                        }
-                    });
-                    const totalEl = document.getElementById('pb-total');
-                    if (totalEl) totalEl.textContent = '￥' + total.toFixed(2);
-                    const selectAllCheckbox = document.querySelector('#mobile-content [data-block="select-all"] .pb-checkbox img');
-                    if (selectAllCheckbox) {
-                        selectAllCheckbox.src = allSelected && items.length > 0
-                            ? 'figma-images/icon-checkbox-checked.svg'
-                            : 'figma-images/icon-checkbox-blank.svg';
-                    }
-                };
-                // 复选框勾选切换（仅待缴月份，点击复选框区域）
-                document.querySelectorAll('#mobile-content .pb-item[data-status="unpaid"] [data-block="checkbox"]').forEach(checkbox => {
-                    checkbox.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        const item = checkbox.closest('.pb-item');
-                        const selected = item.dataset.selected === 'true';
-                        item.dataset.selected = !selected;
-                        const img = checkbox.querySelector('img');
-                        img.src = !selected
-                            ? 'figma-images/icon-checkbox-checked.svg'
-                            : 'figma-images/icon-checkbox-blank.svg';
-                        updateTotal();
-                    });
-                });
-                // 全选切换
-                const selectAll = document.querySelector('#mobile-content [data-block="select-all"]');
-                if (selectAll) {
-                    selectAll.addEventListener('click', () => {
-                        const items = document.querySelectorAll('#mobile-content .pb-item[data-status="unpaid"]');
-                        const allSelected = Array.from(items).every(it => it.dataset.selected === 'true');
-                        items.forEach(item => {
-                            item.dataset.selected = !allSelected;
-                            const img = item.querySelector('.pb-checkbox img');
-                            img.src = !allSelected
-                                ? 'figma-images/icon-checkbox-checked.svg'
-                                : 'figma-images/icon-checkbox-blank.svg';
-                        });
-                        updateTotal();
-                    });
-                }
-                // 去缴费 → 物业缴费详情页
-                document.querySelectorAll('#mobile-content [data-action="pay"]').forEach(btn => {
-                    btn.addEventListener('click', () => switchPage('profile-payment'));
-                });
-                // 点击整个月份行 → 单月账单详情
-                document.querySelectorAll('#mobile-content .pb-item[data-action="go-month-detail"]').forEach(el => {
-                    el.addEventListener('click', () => {
-                        switchPage('bill-month-detail');
-                    });
-                });
-            }
-            if (pageId === 'bill-month-detail') {
-                const scroll = document.querySelector('#mobile-content .bmd-scroll');
-                if (scroll) scroll.scrollTop = 0;
-                bindFeePopupEvents();
-            }
-            if (pageId === 'payment-records') {
-                const page = document.querySelector('#mobile-content .prec-page');
-                if (page) page.scrollTop = 0;
-                document.querySelectorAll('#mobile-content [data-action="go-record-detail"]').forEach(card => {
-                    card.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        switchPage('record-bill-detail');
-                    });
-                });
-            }
-            if (pageId === 'record-bill-detail') {
-                const page = document.querySelector('#mobile-content .rbd-page');
-                if (page) page.scrollTop = 0;
-                document.querySelectorAll('#mobile-content [data-action="go-month-detail"]').forEach(el => {
-                    el.addEventListener('click', () => switchPage('record-month-detail'));
-                });
-            }
-            if (pageId === 'record-month-detail') {
-                const page = document.querySelector('#mobile-content .rmd-page');
-                if (page) page.scrollTop = 0;
-            }
-            if (pageId === 'profile-payment') {
-                // 重置滚动位置到顶部
-                const scrollArea = document.querySelector('.pm-scroll-area');
-                if (scrollArea) scrollArea.scrollTop = 0;
-                // 确保弹窗初始关闭
-                const popup = document.getElementById('pm-popup');
-                const popupOverlay = document.getElementById('pm-popup-overlay');
-                if (popup) popup.classList.remove('show');
-                if (popupOverlay) popupOverlay.classList.remove('show');
-                const totalAmount = 167.45;
-                const rebateAmount = 8.37;
-                const toggle = document.getElementById('pm-toggle');
-                const statusEl = document.getElementById('pm-rebate-status');
-                const payAmountEl = document.getElementById('pm-pay-amount');
-                const payBar = document.getElementById('pm-pay-bar');
-                const helpBtn = document.getElementById('pm-help-btn');
-                const popupClose = document.getElementById('pm-popup-close');
-                const rebateRow = document.getElementById('pm-rebate-row');
-                const rebateEmptyEl = document.getElementById('pm-rebate-empty');
-                let rebateOn = true;
-                function updateRebateUI() {
-                    if (rebateOn) {
-                        toggle.classList.remove('off');
-                        toggle.classList.add('on');
-                        statusEl.classList.remove('off');
-                        statusEl.classList.add('on');
-                        statusEl.innerHTML = '已抵扣<span class="pm-rebate-amount">￥' + rebateAmount.toFixed(2) + '</span>';
-                        payAmountEl.textContent = '￥' + (totalAmount - rebateAmount).toFixed(2);
-                    } else {
-                        toggle.classList.remove('on');
-                        toggle.classList.add('off');
-                        statusEl.classList.remove('on');
-                        statusEl.classList.add('off');
-                        statusEl.textContent = '不使用';
-                        payAmountEl.textContent = '￥' + totalAmount.toFixed(2);
-                    }
-                }
-                function openPopup() {
-                    popup.classList.add('show');
-                    popupOverlay.classList.add('show');
-                }
-                function closePopup() {
-                    popup.classList.remove('show');
-                    popupOverlay.classList.remove('show');
-                }
-                // 开关点击
-                toggle.addEventListener('click', () => {
-                    rebateOn = !rebateOn;
-                    updateRebateUI();
-                });
-                // 问号说明弹窗
-                helpBtn.addEventListener('click', openPopup);
-                popupClose.addEventListener('click', closePopup);
-                popupOverlay.addEventListener('click', closePopup);
-                // 外部状态控制器切换（后台开关）：两级结构
-                const subTabsContainer = document.getElementById('state-sub-tabs');
-                const stateControllerEl = document.getElementById('state-controller');
-                const mainTabs = document.querySelectorAll('#state-controller > .state-tab');
-                const subTabs = document.querySelectorAll('#state-sub-tabs .state-tab');
-                function applyEnabledState() {
-                    // 开启且有余额：显示条目，默认开启抵扣
-                    rebateRow.style.display = 'flex';
-                    rebateRow.classList.remove('is-zero');
-                    rebateRow.classList.remove('is-unsupported');
-                    if (rebateEmptyEl) rebateEmptyEl.textContent = '暂无回馈金';
-                    if (payBar) payBar.classList.remove('is-empty');
-                    rebateOn = true;
-                    updateRebateUI();
-                }
-                function applyZeroState() {
-                    // 开启但无余额：条目显示，右侧"暂无回馈金"无开关，实付=应付
-                    rebateRow.style.display = 'flex';
-                    rebateRow.classList.remove('is-unsupported');
-                    rebateRow.classList.add('is-zero');
-                    if (rebateEmptyEl) rebateEmptyEl.textContent = '暂无回馈金';
-                    if (payBar) payBar.classList.remove('is-empty');
-                    payAmountEl.textContent = '￥' + totalAmount.toFixed(2);
-                    rebateOn = false;
-                }
-                function applyUnsupportedState() {
-                    // 不支持抵扣（计量项/公摊项等）：条目显示，右侧"该项不支持回馈金抵扣"无开关，实付=应付
-                    rebateRow.style.display = 'flex';
-                    rebateRow.classList.remove('is-zero');
-                    rebateRow.classList.add('is-unsupported');
-                    if (rebateEmptyEl) rebateEmptyEl.textContent = '该项不支持回馈金抵扣';
-                    if (payBar) payBar.classList.remove('is-empty');
-                    payAmountEl.textContent = '￥' + totalAmount.toFixed(2);
-                    rebateOn = false;
-                }
-                function applyDisabledState() {
-                    // 关闭：隐藏回馈金条目，实付金额重置，按钮全宽
-                    rebateRow.style.display = 'none';
-                    rebateRow.classList.remove('is-zero');
-                    rebateRow.classList.remove('is-unsupported');
-                    if (rebateEmptyEl) rebateEmptyEl.textContent = '暂无回馈金';
-                    payAmountEl.textContent = '￥' + totalAmount.toFixed(2);
-                    if (payBar) payBar.classList.add('is-empty');
-                    rebateOn = false;
-                }
-                // 主 tab 切换（开启 / 关闭）
-                mainTabs.forEach(tab => {
-                    tab.addEventListener('click', () => {
-                        const state = tab.dataset.state;
-                        mainTabs.forEach(t => t.classList.remove('active'));
-                        tab.classList.add('active');
-                        if (state === 'disabled') {
-                            // 关闭：隐藏子 tag，应用关闭状态
-                            if (subTabsContainer) subTabsContainer.hidden = true;
-                            if (stateControllerEl) stateControllerEl.classList.remove('has-sub-tabs');
-                            applyDisabledState();
-                        } else {
-                            // 开启：显示子 tag，默认选中「有余额」，应用开启状态
-                            if (subTabsContainer) subTabsContainer.hidden = false;
-                            if (stateControllerEl) stateControllerEl.classList.add('has-sub-tabs');
-                            subTabs.forEach(t => t.classList.remove('active'));
-                            const hasBalanceTab = Array.from(subTabs).find(t => t.dataset.state === 'has-balance');
-                            if (hasBalanceTab) hasBalanceTab.classList.add('active');
-                            applyEnabledState();
-                        }
-                    });
-                });
-                // 子 tab 切换（有余额 / 无余额 / 不支持抵扣）
-                subTabs.forEach(tab => {
-                    tab.addEventListener('click', () => {
-                        const state = tab.dataset.state;
-                        subTabs.forEach(t => t.classList.remove('active'));
-                        tab.classList.add('active');
-                        if (state === 'no-balance') {
-                            applyZeroState();
-                        } else if (state === 'unsupported') {
-                            applyUnsupportedState();
-                        } else {
-                            applyEnabledState();
-                        }
-                    });
-                });
-                // 初始状态：默认开启回馈金功能，子 tag 可见
-                if (stateControllerEl) stateControllerEl.classList.add('has-sub-tabs');
-            }
         }
         // ====== 全局：商品图片防下载、防放大、禁止右键菜单 & 拖拽（适用于手机预览区所有页面） ======
         function applyProductImageProtection() {
@@ -32522,9 +31211,6 @@
             document.querySelectorAll('.page-tab').forEach(tab => tab.classList.remove('active'));
             const matchedTabs = document.querySelectorAll(`[data-tab="${pageId}"]`);
             matchedTabs.forEach(tab => tab.classList.add('active'));
-            // 物业缴费相关页面（仅缴费，不含回馈金）
-            const paymentPageIds = ['profile-payment-list', 'profile-payment', 'property-bill', 'bill-month-detail', 'payment-records', 'record-bill-detail', 'record-month-detail'];
-            const isPaymentPage = paymentPageIds.indexOf(pageId) >= 0;
             // 回馈金相关页面
             const rebatePageIds = ['profile-rebate-all', 'profile-rebate-earned', 'profile-rebate-deducted'];
             const isRebatePage = rebatePageIds.indexOf(pageId) >= 0;
@@ -32541,22 +31227,20 @@
             const orderPageIds = ['shop-orders', 'shop-orders-v2', 'shop-order-detail-home-pay', 'shop-order-detail-home-ship', 'shop-order-detail-home-receive', 'shop-order-detail-home-done', 'shop-order-detail-pickup-pay', 'shop-order-detail-pickup-ship', 'shop-order-detail-pickup-receive', 'shop-order-detail-pickup-done', 'shop-order-detail-gift-done'];
             const isOrderPage = orderPageIds.indexOf(pageId) >= 0;
             // 商城 page-tabs：仅商城页面显示（排除订单页 + 确认订单页V1）
-            const tabsShouldShow = !isPaymentPage && !isRebatePage && !isShoppingPage && !isCouponPage && !isCouponV2Page && !isOrderPage && pageId !== 'shop-checkout' && matchedTabs.length > 0;
+            const tabsShouldShow = !isRebatePage && !isShoppingPage && !isCouponPage && !isCouponV2Page && !isOrderPage && pageId !== 'shop-checkout' && matchedTabs.length > 0;
             window.__debugTabs = window.__debugTabs || [];
             window.__debugTabs.push({pageId, isShoppingPage, isCouponPage, isCouponV2Page, matchedCount: matchedTabs.length, shouldShow: tabsShouldShow});
             document.getElementById('page-tabs').style.display = tabsShouldShow ? 'flex' : 'none';
-            // 物业缴费/回馈金/购物金/优惠券 page-tabs：这些页面显示
+            // 回馈金/购物金/优惠券 page-tabs：这些页面显示
             const paymentTabsBar = document.getElementById('payment-page-tabs');
-            paymentTabsBar.style.display = (isPaymentPage || isRebatePage || isShoppingPage || isCouponPage || isCouponV2Page) ? 'flex' : 'none';
-            // 物业缴费页面：显示缴费Tab；回馈金页面：显示回馈金Tab；购物金页面：显示购物金Tab；优惠券V1页面：显示优惠券Tab；优惠券V2页面：显示优惠券V2Tab
-            paymentTabsBar.querySelectorAll('.tab-payment').forEach(t => t.style.display = isPaymentPage ? '' : 'none');
+            paymentTabsBar.style.display = (isRebatePage || isShoppingPage || isCouponPage || isCouponV2Page) ? 'flex' : 'none';
+            // 回馈金页面：显示回馈金Tab；购物金页面：显示购物金Tab；优惠券V1页面：显示优惠券Tab；优惠券V2页面：显示优惠券V2Tab
             paymentTabsBar.querySelectorAll('.tab-rebate').forEach(t => t.style.display = isRebatePage ? '' : 'none');
             paymentTabsBar.querySelectorAll('.tab-shopping').forEach(t => t.style.display = isShoppingPage ? '' : 'none');
             paymentTabsBar.querySelectorAll('.tab-coupon').forEach(t => t.style.display = isCouponPage ? '' : 'none');
             paymentTabsBar.querySelectorAll('.tab-coupon-v2').forEach(t => t.style.display = isCouponV2Page ? '' : 'none');
-            // 状态控制器：profile-home（上方）和 profile-payment（下方）显示
+            // 状态控制器：profile-home（上方）显示
             const stateCtrlTop = document.getElementById('state-controller-top');
-            const stateCtrlBottom = document.getElementById('state-controller');
             if (pageId === 'profile-home') {
                 stateCtrlTop.style.display = 'flex';
                 stateCtrlTop.innerHTML = '<div class="state-controller-header">' +
@@ -32569,26 +31253,8 @@
                     '<div class="state-tab" data-state="activated">已登录/已开通</div>' +
                     '<div class="state-tab" data-state="expiring">已登录/临期</div>' +
                     '<div class="state-tab" data-state="expired">已登录/过期</div>';
-                stateCtrlBottom.style.display = 'none';
-            } else if (pageId === 'profile-payment') {
-                stateCtrlTop.style.display = 'none';
-                stateCtrlBottom.style.display = 'flex';
-                stateCtrlBottom.innerHTML = '<div class="state-controller-header">' +
-                        '<span class="state-controller-demo-tag">DEMO</span>' +
-                        '<span class="state-controller-title">场景控制（用于演示不同状态）</span>' +
-                    '</div>' +
-                    '<span class="state-controller-label">后台配置：</span>' +
-                    '<div class="state-tab active" data-state="enabled">开启回馈金功能</div>' +
-                    '<div class="state-tab" data-state="disabled">关闭回馈金功能</div>' +
-                    '<div class="state-sub-tabs" id="state-sub-tabs">' +
-                        '<span class="state-controller-label">回馈金：</span>' +
-                        '<div class="state-tab active" data-state="has-balance">回馈金有余额</div>' +
-                        '<div class="state-tab" data-state="no-balance">回馈金无余额</div>' +
-                        '<div class="state-tab" data-state="unsupported">回馈金不支持抵扣</div>' +
-                    '</div>';
             } else {
                 stateCtrlTop.style.display = 'none';
-                stateCtrlBottom.style.display = 'none';
             }
             document.querySelectorAll('.nav-item').forEach(item => {
                 item.classList.remove('active');
@@ -32602,9 +31268,10 @@
                 const img = item.querySelector('img');
                 if (img && icon) img.src = `figma-images/${icon}-active.svg`;
             });
-            document.getElementById('breadcrumb-main').textContent = 
-                page.mainNav === 'shop' ? '商城' : 
-                page.mainNav === 'access' ? '通行页' : '我的页';
+            document.getElementById('breadcrumb-main').textContent =
+                page.mainNav === 'home' ? '商城' :
+                page.mainNav === 'category' ? '分类' :
+                page.mainNav === 'cart' ? '购物车' : '我的页';
             document.getElementById('breadcrumb-sub').textContent = page.title;
             // 适用商品页：标题位已是搜索框时不能改写 textContent（会清空搜索框内部的输入框/图标）
             const _titleEl = document.getElementById('mobile-title');
@@ -32629,10 +31296,10 @@
             document.querySelector('.mobile-header-back').style.visibility = (pageId === 'shop-home' || pageId === 'shop-login') ? 'hidden' : 'visible';
             // 个人中心：状态栏叠加在背景图上（透明背景、白色文字）
             document.querySelector('.mobile-status-bar').classList.toggle('profile', pageId === 'profile-home');
-            // 子页面（物业缴费列表、物业缴费详情、设置、订单相关页面等）隐藏底部Tab导航
+            // 子页面（设置、订单相关页面等）隐藏底部Tab导航
             const _orderSubPages = ['shop-orders', 'shop-orders-v2', 'shop-order-detail-home-pay', 'shop-order-detail-home-ship', 'shop-order-detail-home-receive', 'shop-order-detail-home-done', 'shop-order-detail-home-coupon', 'shop-order-detail-pickup-pay', 'shop-order-detail-pickup-ship', 'shop-order-detail-pickup-receive', 'shop-order-detail-pickup-done', 'shop-order-detail-gift-done'];
-            const isSubPage = (pageId === 'profile-payment-list' || pageId === 'profile-payment' || pageId === 'profile-settings' || pageId === 'property-bill' || pageId === 'bill-month-detail' || pageId === 'payment-records' || pageId === 'record-bill-detail' || pageId === 'record-month-detail' || pageId === 'profile-rebate-all' || pageId === 'profile-rebate-earned' || pageId === 'profile-rebate-deducted' || pageId === 'profile-shopping-all' || pageId === 'profile-shopping-detail' || pageId === 'profile-shopping-recharge' || pageId === 'profile-shopping-consume' || pageId === 'profile-coupon-all' || pageId === 'profile-coupon-used' || pageId === 'profile-coupon-expired' || pageId === 'profile-coupon-qrcode' || pageId === 'profile-coupon-center' || pageId === 'profile-coupon-v2-all' || pageId === 'profile-coupon-v2-coupon' || pageId === 'profile-coupon-v2-gift' || pageId === 'profile-coupon-v2-qrcode' || pageId === 'profile-coupon-v2-center' || pageId === 'profile-coupon-v2-scope' || pageId === 'profile-coupon-v2-history-used' || pageId === 'profile-coupon-v2-history-expired' || pageId === 'profile-after-sale-list' || pageId === 'profile-after-sale-apply' || pageId === 'profile-after-sale-detail' || pageId === 'profile-messages' || pageId === 'shop-login' || pageId === 'shop-member-code' || pageId === 'shop-wecom' || pageId === 'shop-cart' || pageId === 'shop-checkout' || pageId === 'shop-checkout-v2' || pageId === 'shop-address-add' || pageId === 'shop-address-map' || pageId === 'shop-address-station' || pageId === 'shop-city-select' || _orderSubPages.indexOf(pageId) >= 0 || pageId === 'shop-category' || pageId === 'shop-search');
-            const needFixedLayout = (pageId === 'profile-payment' || pageId === 'property-bill' || pageId === 'bill-month-detail' || pageId === 'shop-checkout' || pageId === 'shop-checkout-v2' || pageId === 'profile-shopping-all' || pageId === 'shop-category' || pageId === 'shop-search');
+            const isSubPage = (pageId === 'profile-settings' || pageId === 'profile-rebate-all' || pageId === 'profile-rebate-earned' || pageId === 'profile-rebate-deducted' || pageId === 'profile-shopping-all' || pageId === 'profile-shopping-detail' || pageId === 'profile-shopping-recharge' || pageId === 'profile-shopping-consume' || pageId === 'profile-coupon-all' || pageId === 'profile-coupon-used' || pageId === 'profile-coupon-expired' || pageId === 'profile-coupon-qrcode' || pageId === 'profile-coupon-center' || pageId === 'profile-coupon-v2-all' || pageId === 'profile-coupon-v2-coupon' || pageId === 'profile-coupon-v2-gift' || pageId === 'profile-coupon-v2-qrcode' || pageId === 'profile-coupon-v2-center' || pageId === 'profile-coupon-v2-scope' || pageId === 'profile-coupon-v2-history-used' || pageId === 'profile-coupon-v2-history-expired' || pageId === 'profile-after-sale-list' || pageId === 'profile-after-sale-apply' || pageId === 'profile-after-sale-detail' || pageId === 'profile-messages' || pageId === 'shop-login' || pageId === 'shop-member-code' || pageId === 'shop-wecom' || pageId === 'shop-checkout' || pageId === 'shop-checkout-v2' || pageId === 'shop-address-add' || pageId === 'shop-address-map' || pageId === 'shop-address-station' || pageId === 'shop-city-select' || _orderSubPages.indexOf(pageId) >= 0 || pageId === 'shop-search');
+            const needFixedLayout = (pageId === 'shop-checkout' || pageId === 'shop-checkout-v2' || pageId === 'profile-shopping-all' || pageId === 'shop-category' || pageId === 'shop-search');
             document.querySelector('.mobile-bottom-nav').style.display = isSubPage ? 'none' : 'block';
             // 离开确认订单页V1时移除场景控制器
             const _oldSceneCtrl = document.getElementById('scene-control-v1');
@@ -32650,7 +31317,7 @@
             // 离开售后单详情页时移除售后状态场景控制器
             const _oldAfterSaleCtrl = document.getElementById('scene-control-after-sale');
             if (_oldAfterSaleCtrl && pageId !== 'profile-after-sale-detail') _oldAfterSaleCtrl.remove();
-            // 右侧更多按钮：设计稿中各缴费页面导航栏均含此按钮（83x30）；仅个人中心首页（无导航栏）与设置页不显示
+            // 右侧更多按钮：设计稿中各页面导航栏均含此按钮（83x30）；仅个人中心首页（无导航栏）与设置页不显示
             const moreBtn = document.querySelector('.mobile-header-more');
             if (moreBtn) {
                 moreBtn.style.display = (pageId === 'profile-home' || pageId === 'profile-settings') ? 'none' : '';
@@ -32662,7 +31329,7 @@
                 headerServiceBtn.style.display = _asNavPages.includes(pageId) ? 'flex' : 'none';
             }
             document.querySelector('.mobile-header').classList.toggle('as-left-title', _asNavPages.includes(pageId));
-            // 物业缴费页：内容区不滚动，由内部pm-scroll-area滚动，确保底部支付栏固定
+            // 需要固定布局的页面：内容区不滚动，由内部滚动区滚动，确保底部操作栏固定
             const contentEl = document.getElementById('mobile-content');
             // 先重置内联样式
             contentEl.style.overflow = '';
@@ -32688,7 +31355,7 @@
             if (renderFn) {
                 contentEl.classList.add('custom-render');
                 contentEl.innerHTML = renderFn();
-                // 物业缴费页需要在添加custom-render类（它设置display:block）后重新应用flex样式
+                // 需要固定布局的页面在添加custom-render类（它设置display:block）后重新应用flex样式
                 if (needFixedLayout) {
                     contentEl.style.overflow = 'hidden';
                     contentEl.style.display = 'flex';
@@ -32759,7 +31426,7 @@
             backBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const cur = getPageIdFromHash();
-                const backMap = { 'profile-payment-list': 'profile-home', 'profile-payment': 'profile-payment-list', 'profile-settings': 'profile-home', 'property-bill': 'profile-payment-list', 'bill-month-detail': 'property-bill', 'payment-records': 'profile-payment-list', 'record-bill-detail': 'payment-records', 'record-month-detail': 'record-bill-detail', 'profile-rebate-all': 'profile-home', 'profile-rebate-earned': 'profile-home', 'profile-rebate-deducted': 'profile-home', 'profile-shopping-all': 'profile-home', 'profile-shopping-detail': 'profile-shopping-all', 'profile-shopping-recharge': 'profile-shopping-all', 'profile-shopping-consume': 'profile-shopping-all', 'profile-coupon-all': 'profile-home', 'profile-coupon-used': 'profile-home', 'profile-coupon-expired': 'profile-home', 'profile-coupon-qrcode': 'profile-coupon-all', 'profile-coupon-center': 'profile-coupon-all', 'profile-coupon-v2-all': 'profile-home', 'profile-coupon-v2-coupon': 'profile-home', 'profile-coupon-v2-gift': 'profile-home', 'profile-coupon-v2-qrcode': 'profile-coupon-v2-all', 'profile-coupon-v2-scope': 'profile-coupon-v2-all', 'profile-coupon-v2-center': 'profile-coupon-v2-all', 'shop-cart': 'profile-coupon-v2-scope', 'profile-coupon-v2-history-used': 'profile-coupon-v2-all', 'profile-coupon-v2-history-expired': 'profile-coupon-v2-all', 'profile-after-sale-list': 'profile-home', 'profile-after-sale-apply': 'profile-after-sale-list', 'profile-after-sale-detail': 'profile-after-sale-list', 'shop-login': 'shop-home', 'shop-member-code': 'shop-home', 'shop-wecom': 'shop-home', 'shop-orders': 'profile-home', 'shop-orders-v2': 'profile-home', 'shop-order-detail-home-pay': 'shop-orders', 'shop-order-detail-home-ship': 'shop-orders', 'shop-order-detail-home-receive': 'shop-orders', 'shop-order-detail-home-done': 'shop-orders', 'shop-order-detail-home-coupon': 'shop-orders', 'shop-order-detail-pickup-pay': 'shop-orders', 'shop-order-detail-pickup-ship': 'shop-orders', 'shop-order-detail-pickup-receive': 'shop-orders', 'shop-order-detail-pickup-done': 'shop-orders', 'shop-order-detail-gift-done': 'shop-orders' };
+                const backMap = { 'profile-settings': 'profile-home', 'profile-rebate-all': 'profile-home', 'profile-rebate-earned': 'profile-home', 'profile-rebate-deducted': 'profile-home', 'profile-shopping-all': 'profile-home', 'profile-shopping-detail': 'profile-shopping-all', 'profile-shopping-recharge': 'profile-shopping-all', 'profile-shopping-consume': 'profile-shopping-all', 'profile-coupon-all': 'profile-home', 'profile-coupon-used': 'profile-home', 'profile-coupon-expired': 'profile-home', 'profile-coupon-qrcode': 'profile-coupon-all', 'profile-coupon-center': 'profile-coupon-all', 'profile-coupon-v2-all': 'profile-home', 'profile-coupon-v2-coupon': 'profile-home', 'profile-coupon-v2-gift': 'profile-home', 'profile-coupon-v2-qrcode': 'profile-coupon-v2-all', 'profile-coupon-v2-scope': 'profile-coupon-v2-all', 'profile-coupon-v2-center': 'profile-coupon-v2-all', 'profile-coupon-v2-history-used': 'profile-coupon-v2-all', 'profile-coupon-v2-history-expired': 'profile-coupon-v2-all', 'profile-after-sale-list': 'profile-home', 'profile-after-sale-apply': 'profile-after-sale-list', 'profile-after-sale-detail': 'profile-after-sale-list', 'shop-login': 'shop-home', 'shop-member-code': 'shop-home', 'shop-wecom': 'shop-home', 'shop-orders': 'profile-home', 'shop-orders-v2': 'profile-home', 'shop-order-detail-home-pay': 'shop-orders', 'shop-order-detail-home-ship': 'shop-orders', 'shop-order-detail-home-receive': 'shop-orders', 'shop-order-detail-home-done': 'shop-orders', 'shop-order-detail-home-coupon': 'shop-orders', 'shop-order-detail-pickup-pay': 'shop-orders', 'shop-order-detail-pickup-ship': 'shop-orders', 'shop-order-detail-pickup-receive': 'shop-orders', 'shop-order-detail-pickup-done': 'shop-orders', 'shop-order-detail-gift-done': 'shop-orders' };
                 if (backMap[cur]) {
                     switchPage(backMap[cur]);
                 }
@@ -32780,7 +31447,7 @@
         });
         document.querySelectorAll('.nav-item').forEach(item => {
             item.addEventListener('click', () => {
-                const pageMap = { 'shop': 'shop-home', 'access': 'access-home', 'profile': 'profile-home' };
+                const pageMap = { 'home': 'shop-home', 'category': 'shop-category', 'cart': 'shop-cart', 'profile': 'profile-home' };
                 switchPage(pageMap[item.dataset.nav]);
             });
         });
@@ -32821,7 +31488,7 @@
                     }
                     const page = item.dataset.page;
                     if (page) {
-                        const pageMap = { 'shop': 'shop-home', 'access': 'access-home', 'profile': 'profile-home', 'archive': 'shop-checkout-v2' };
+                        const pageMap = { 'shop': 'shop-home', 'profile': 'profile-home', 'archive': 'shop-checkout-v2' };
                         switchPage(pageMap[page]);
                     }
                 }
@@ -32849,7 +31516,7 @@
             // }
             expandParentMenu(pageId);
             _originalSwitchPage(pageId);
-            // 购物金/优惠券相关页面：强制隐藏商城 page-tabs，保持缴费/回馈金/购物金/优惠券 page-tabs 显示
+            // 购物金/优惠券相关页面：强制隐藏商城 page-tabs，保持回馈金/购物金/优惠券 page-tabs 显示
             const shoppingPageIds = ['profile-shopping-all', 'profile-shopping-detail', 'profile-shopping-recharge', 'profile-shopping-consume'];
             const couponPageIds = ['profile-coupon-all', 'profile-coupon-used', 'profile-coupon-expired', 'profile-coupon-qrcode', 'profile-coupon-center', 'profile-coupon-v2-all', 'profile-coupon-v2-coupon', 'profile-coupon-v2-gift', 'profile-coupon-v2-qrcode', 'profile-coupon-v2-scope', 'profile-coupon-v2-center', 'profile-coupon-v2-history-used', 'profile-coupon-v2-history-expired'];
             const isShoppingPage = shoppingPageIds.indexOf(pageId) >= 0;
